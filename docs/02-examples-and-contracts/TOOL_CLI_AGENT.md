@@ -1,5 +1,11 @@
 # Scientific figure Tool / CLI / Agent console
 
+## Dependency failure contract / 依赖不可用
+
+`execute_tool_call` preserves its JSON envelope when a rendering/audit dependency cannot be imported: `status=error`, `result=null`, `error.code=DEPENDENCY_UNAVAILABLE`. This does not produce a substitute figure, award accessibility/scientific success, or install a backend.
+
+审计或渲染依赖缺失时保留结构化错误，不输出伪造图件，也不自动安装后端
+
 ## 中文专业正文对照 / Chinese technical counterpart
 
 **具体研究对象 / Concrete subject:** CLI 的受限工具列表、参数与可视化输出不会自动建立可远程授权的 Agent/MCP 服务

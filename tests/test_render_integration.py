@@ -42,7 +42,7 @@ class RenderIntegration(unittest.TestCase):
                     sys.executable, "sci_render.py", str(recipe_file),
                     "--backend", "matplotlib", "--profile", "nature",
                 ],
-                cwd=ROOT, text=True, capture_output=True, timeout=90,
+                cwd=ROOT, text=True, encoding="utf-8", capture_output=True, timeout=90,
                 check=False,
             )
             self.assertEqual(

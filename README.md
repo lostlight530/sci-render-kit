@@ -339,6 +339,10 @@ The repository is not an official Nature/Science/Cell/IEEE validator
 
 ## Backends and real runtime versions
 
+The Matplotlib subprocess uses the invoking `sys.executable`, so it stays in the caller's selected Python environment rather than resolving a separate `python3` from PATH. This does not install Matplotlib or guarantee a backend is available. Windows callers capturing CLI output should decode UTF-8 explicitly.
+
+Matplotlib 后端沿用调用者解释器，不再依赖 PATH 中另一个 `python3`，环境依赖和实际渲染结果仍需分别核验
+
 Internal profile IDs are unversioned, but factual runtime versions remain evidence
 
 - Matplotlib provenance records Matplotlib, NumPy, and Python versions

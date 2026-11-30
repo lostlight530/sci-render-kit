@@ -485,7 +485,7 @@ def main() -> None:
         raise SystemExit(1)
 
     backend_script_map = {
-        "matplotlib": ("python3", "backends/matplotlib_adapter.py"),
+        "matplotlib": (sys.executable, "backends/matplotlib_adapter.py"),
         "ggplot2": ("Rscript", "backends/ggplot2_adapter.R"),
         "observable": ("node", "backends/observable_adapter.js"),
     }
