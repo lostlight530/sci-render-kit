@@ -268,7 +268,7 @@ def build_report(
         })
 
     prefix = str(config.get("project_profile_prefix") or "")
-    pattern = re.compile(re.escape(prefix) + r"[A-Za-z0-9._/-]+(?:@\d+|/v\d+)\b") if prefix else None
+    pattern = re.compile(r"(?<![\w./:-])" + re.escape(prefix) + r"[A-Za-z0-9._/-]+(?:@\d+|/v\d+)\b") if prefix else None
     pseudo_versions: list[dict[str, Any]] = []
     if pattern:
         for display, path in _iter_text_files(scan_entries):
@@ -285,8 +285,9 @@ def build_report(
             matches = sorted(set(pattern.findall(text)))
             if matches:
                 record = {"path": display, "matches": matches}
+                historical = display.startswith("docs/03-maintenance-and-audit/history/")
                 pseudo_versions.append(record)
-                findings.append({"severity": "error", "kind": "decorative-project-version", **record})
+                findings.append({"severity": "info" if historical else "error", "kind": "decorative-project-version", "historical_evidence_only": historical, **record})
 
     calibrated = _manifest_calibrated(root)
     calibration_age = _age_days(calibrated, as_of)

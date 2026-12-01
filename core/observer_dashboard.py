@@ -51,7 +51,7 @@ class ComprehensionMetric:
 class ObserverEffectDashboard:
     """Compatibility name for a bounded descriptive telemetry accumulator."""
 
-    PROFILE = "sci-render-kit/interaction-telemetry@1"
+    PROFILE = "sci-render-kit/interaction-telemetry"
 
     def __init__(self, window_size: int = 1000):
         if window_size < 1:
