@@ -1,5 +1,7 @@
 # Independent A2 preview — sci-render-kit December month-to-date relations
 
+> Reader clarification — 2026-12-03: the preview/pending wording below describes original authoring time. The same original [A2 PR #304](https://github.com/lostlight530/sci-render-kit/pull/304) subsequently merged at 2026-12-01T05:19:40Z, merge `d602c5a25c815c10f21d568bfa7ff727bbc9e93c`. Its retained post-A1 reconciliation governs the later dependency state; merge is not scientific reproduction or independent Human Review. Filename, original text and earlier execution limits are retained.
+
 - Repository: lostlight530/sci-render-kit
 - Logical and actual review date: 2026-12-01 Asia/Shanghai
 - Author: Codex, maintainer-requested Independent review; not a Native producer replay
