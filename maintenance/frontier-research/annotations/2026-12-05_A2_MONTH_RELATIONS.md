@@ -160,3 +160,24 @@ No rewrite of sealed archive, source history, Jules PR, dependencies, Actions, p
 A2 acceptance and current main retention must be rechecked after its own last write and merge.
 Risk: documentary interpretation remains bounded by named objects and source populations.
 Rollback: normally revert this exact focused delivery; do not force-push or rewrite historical commits.
+
+## Same-day cloud refinement — renderer evidence and communication coverage
+
+Supplement producer: ChatGPT cloud reviewer; original A2, date window and original PR #314 acceptance remain unchanged. This is a source-bound refinement in the existing annotation, not a new Stage or audit.
+
+Pinned source inspection at main 1e0be7b143e67056ee2b314af597299dbd4c0baf:
+- [core/maintenance_cadence.py](https://github.com/lostlight530/sci-render-kit/blob/1e0be7b143e67056ee2b314af597299dbd4c0baf/core/maintenance_cadence.py), blob 4b250eff202322d8adb66a4eefbac8a0a0e50e7f: report includes finding counts and stage/calendar state; CLI returns failure for errors, and output persistence requires an explicit path.
+- [maintenance/cadence.yaml](https://github.com/lostlight530/sci-render-kit/blob/1e0be7b143e67056ee2b314af597299dbd4c0baf/maintenance/cadence.yaml), blob 11e552bee11c6b2df2692e88afc17691f39a3e03: configured historical August stage is not Q4 Stage L experimental completion.
+- [Assertion Basis & Communication Coverage](https://github.com/lostlight530/sci-render-kit/blob/1e0be7b143e67056ee2b314af597299dbd4c0baf/docs/02-examples-and-contracts/ASSERTION_BASIS_AND_COMMUNICATION_COVERAGE.md), blob 3be93fee641b8c7059ec7558c44a745b30657f6c: claim binding, communication metadata, render success, accessibility and scientific validation are separate.
+
+| Evidence dimension | Dec05 disposition |
+| --- | --- |
+| Original cadence scan | Producer-reported exit0, error0, warning0, info1 |
+| Manifest calibration age | Informational; not a live render receipt |
+| Figure/claim binding | Not validated by the cadence scan |
+| Browser/backend and accessibility checks | NOT_EXECUTED by cloud supplement |
+| Publication or scientific acceptance | NOT_ESTABLISHED |
+
+Proposed Stage L negative control: keep a successfully rendered chart and its declared supports binding, change source series/units or remove uncertainty from the recipe, then test whether the claim still follows from the actual plotted data. Preserve data digest, recipe/profile, backend/version, output bytes, figure manifest and binding evidence; inspect accessible labels and actual rendering separately. A visual match or nonempty accessibility metadata alone does not establish valid inference or conformance.
+
+Current source review adds explicit rejection conditions without promoting a claim or creating an activity-only code repair. No renderer execution, accessibility certification, external reproduction, Stage closure or new research credit.
