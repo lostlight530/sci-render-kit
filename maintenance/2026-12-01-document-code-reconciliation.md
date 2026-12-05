@@ -47,3 +47,34 @@ No Native Stage credit, A1/A2 audit credit, new research conclusion or experimen
 No Actions, scheduling, dependencies, lockfiles, formal research data, historical documents or accepted experiment results changed
 Real release links stay unchanged
 Rollback is a normal revert of this bounded code/report commit, with historical evidence retained
+
+## Dec05 follow-up — five-day maintenance evidence and targeted lexical control
+
+ChatGPT cloud reviewer, 2026-12-05; continuation of original maintenance [#302](https://github.com/lostlight530/sci-render-kit/pull/302), not a rewrite of its Dec01 execution. Prior cloud #309/#312 documented month relations and bounded acceptance; no new audit is created here.
+
+| Logical date | Retained evidence and interpretation |
+| --- | --- |
+| Dec01 | Original report above: configured daily/weekly/monthly exit1 before correction, exit0 after; error0/warning0/info1. The experimental telemetry profile literal changed, not the metric implementation. |
+| Dec02 | [#306](https://github.com/lostlight530/sci-render-kit/pull/306) preview reports three scans exit0; independent raw receipt UNKNOWN. |
+| Dec03 | [#308](https://github.com/lostlight530/sci-render-kit/pull/308) records configured daily/weekly/monthly scans exit0, error0/warning0/info1. |
+| Dec04 | [#311](https://github.com/lostlight530/sci-render-kit/pull/311) retains Dec01 repair and Stage L sources, no new Stage output; no additional scanner execution inferred from file custody. |
+| Dec05 | [#314](https://github.com/lostlight530/sci-render-kit/pull/314) reports daily --as-of 2026-12-05 exit0, stderr empty, error0/warning0/info1. |
+
+Current pinned [scanner](https://github.com/lostlight530/sci-render-kit/blob/1e0be7b143e67056ee2b314af597299dbd4c0baf/core/maintenance_cadence.py) blob 4b250eff202322d8adb66a4eefbac8a0a0e50e7f, [cadence configuration](https://github.com/lostlight530/sci-render-kit/blob/1e0be7b143e67056ee2b314af597299dbd4c0baf/maintenance/cadence.yaml) blob 11e552bee11c6b2df2692e88afc17691f39a3e03. The CLI exits 1 for error findings, not for every warning/info. Historical classification depends on the preserved history path; a caller-supplied as-of is not an independent clock. Manifest calibration age is informational, not a daily heartbeat or fresh renderer capability measurement. The configured August stage calendar is not Q4 Stage L closure.
+
+Actual separate lexical control at 2026-12-05T06:29:53.433810Z, Python 3.13.5: transcribed the current shared expression `r"(?<![\w./:-])" + re.escape(prefix) + r"[A-Za-z0-9._/-]+(?:@\d+|/v\d+)\b"`, using prefix sci-render-kit/. This executes only Python regex search, not the repository scanner or path classification.
+
+| Constructed input | Observed match |
+| --- | --- |
+| sci-render-kit/fixture@1 | true |
+| sci-render-kit/fixture/v2 | true |
+| https://github.com/lostlight530/sci-render-kit/releases/tag/2026-08-31 | false |
+| x-sci-render-kit/fixture@1 | false |
+| sci-render-kit/fixture | false |
+| backtick-quoted sci-render-kit/fixture@1 | true |
+
+Six assertions passed, process exit0. These are authored lexical examples, not exhaustive parser/path-containment verification. Shared expression across three repositories is one family of controls, not three independent scientific reproductions.
+
+Renderer evidence boundary: a stable telemetry profile identifier does not establish metric validity. A chart can render successfully with the same declared supports binding while changed source units or removed uncertainty invalidate its scientific interpretation. Proposed negative control: retain exact input series/data digest, recipe/profile, renderer/backend version and output manifest; vary units or uncertainty and independently examine claim-data mapping and accessibility output. Owning [assertion-basis contract](https://github.com/lostlight530/sci-render-kit/blob/1e0be7b143e67056ee2b314af597299dbd4c0baf/docs/02-examples-and-contracts/ASSERTION_BASIS_AND_COMMUNICATION_COVERAGE.md) blob 3be93fee641b8c7059ec7558c44a745b30657f6c distinguishes claim binding, communication metadata, render success, accessibility and scientific verification.
+
+Current disposition: original repair retained; no new confirmed code defect from targeted control. Full scanner, render/backend, WCAG assessment, Stage experiments and publication acceptance NOT_EXECUTED/NOT_ESTABLISHED in the cloud follow-up. No Manifest bump, new Stage, periodic acceptance or new A1/A2 credit. Preserve original failures, dates and original PR statistics.
