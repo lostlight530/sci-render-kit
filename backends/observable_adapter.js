@@ -19,6 +19,11 @@ const PLOT_VERSION = '0.6.17';
 const PLOT_ESM_URL = `https://cdn.jsdelivr.net/npm/@observablehq/plot@${PLOT_VERSION}/+esm`;
 const MANIFEST_PROFILE = 'sci-render-kit/render-manifest';
 
+function escapeHtml(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
 function loadYaml(filePath) {
   const value = yaml.parse(fs.readFileSync(filePath, 'utf-8'));
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
@@ -213,20 +218,28 @@ const plot = Plot.plot({
 
   const title = String(aesthetics.title || recipe.name || recipe.id || 'Chart');
   const altText = String(access.alt_text || title);
+  const description = typeof access.long_description === 'string' ? access.long_description.trim() : '';
+  const descriptionId = 'chart-description';
+  const describedBy = description ? ` aria-describedby="${descriptionId}"` : '';
+  // Keep the full description visible and outside the chart's image role,
+  // and available even if the browser cannot load Plot.
+  const descriptionHtml = description
+    ? `\n  <p id="${descriptionId}">${escapeHtml(description)}</p>`
+    : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</title>
+  <title>${escapeHtml(title)}</title>
   <style>
     body { font-family: ${JSON.stringify(aesthetics.font || 'sans-serif')}; margin: 20px; }
-    #chart { max-width: 100%; }
+    #chart { max-width: 100%; }${description ? '\n    #chart-description { white-space: pre-line; }' : ''}
   </style>
 </head>
 <body>
-  <h2>${title.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</h2>
-  <div id="chart" role="img" aria-label=${JSON.stringify(altText)}></div>
+  <h2>${escapeHtml(title)}</h2>
+  <div id="chart" role="img" aria-label="${escapeHtml(altText)}"${describedBy}></div>${descriptionHtml}
   ${offlineAssets
     ? '<script src="' + offlineAssets[0].file + '"></script>\n  <script src="' + offlineAssets[1].file + '"></script>'
     : ''}

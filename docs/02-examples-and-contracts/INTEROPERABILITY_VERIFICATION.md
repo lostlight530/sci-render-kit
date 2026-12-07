@@ -32,6 +32,15 @@
 
 ## Observable: online and caller-supplied offline modes
 
+Both HTML modes use `accessibility.alt_text` (or the figure title fallback) for the short accessible name. If the recipe also declares a nonblank `accessibility.long_description`, the exporter emits it as visible text after the chart and connects it through `aria-describedby`. It is available before Plot loads and does not depend on the accessibility JSON sidecar. A missing or whitespace-only description adds no empty paragraph or association
+
+两种 HTML 模式均使用 `accessibility.alt_text` 作为简短的无障碍名称，未声明时回退至图表标题；配方另有非空的 `accessibility.long_description` 时，导出器在图表后呈现可见正文，并通过 `aria-describedby` 建立关联。该正文无需等待 Plot 加载，也不依赖无障碍 JSON 旁车文件；缺失或仅为空白时不生成空段落或空关联
+
+[W3C WAI complex-image guidance](https://www.w3.org/WAI/tutorials/images/complex/) distinguishes short identification from a detailed equivalent. Authors still own the accuracy and completeness of the equivalent text, including relevant values, scales and trends. HTML emission and fixture checks do not attest WCAG conformance, assistive-technology behavior, publisher acceptance or scientific validity
+
+[W3C WAI 复杂图片指南](https://www.w3.org/WAI/tutorials/images/complex/)区分简短识别与等效详述；相关数值、标度和趋势是否完整准确仍由作者负责。生成 HTML 与夹具核验不代表 WCAG 合规、辅助技术行为已验证、出版认可或科研有效性
+
+
 Online mode preserves `@observablehq/plot@0.6.17` via jsDelivr at browser view time, explicitly recording that network requirement
 
 Offline mode requires **both** existing, nonempty local files, as described in Observable Plot's official UMD guide: https://observablehq.github.io/plot/getting-started
@@ -52,7 +61,7 @@ The adapter never downloads those files. It verifies source files remain inside 
 
 **Important:** no third-party bundles are shipped in this repository. A caller must acquire, version-check and license-review the D3 and Plot UMD assets. The emitted offline dependency `version` remains `null` and `version_verified=false`, even though the project declares an *expected* Plot version. Byte identity does not establish upstream authenticity or browser runtime success. This mode addresses HTML viewer dependencies, not installation of Node/Python/R dependencies
 
-`tests/test_observable_offline.js` checks asset staging, hash agreement, URL-free generated HTML and refusal of conflicting outputs using **dummy JS bytes**; it is explicitly not a real Plot/D3 browser render. Actual Plot/D3 browser behavior and offline accessibility require separate browser tests
+`tests/test_observable_offline.js` checks asset staging, hash agreement, URL-free generated HTML and refusal of conflicting outputs using **dummy JS bytes**, plus description markup in both modes and absent/blank description handling; it is explicitly not a real Plot/D3 browser render. Actual Plot/D3 browser behavior and offline accessibility require separate browser tests
 
 ## Verification scope and environment
 

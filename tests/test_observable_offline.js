@@ -17,7 +17,7 @@ function run(recipe, args = []) {
     'backends/observable_adapter.js', 'render', recipe, '--profile', 'presentation', ...args
   ], {cwd: ROOT, encoding: 'utf8', stdio: 'pipe'});
 }
-function makeRecipe(root, name) {
+function makeRecipe(root, name, accessibility = {}) {
   const file = path.join(root, name + '.yaml');
   const outputDir = path.join(root, 'output');
   fs.writeFileSync(file, [
@@ -26,6 +26,7 @@ function makeRecipe(root, name) {
     'data:',
     '  series: [1, 2]',
     'aesthetics: {}',
+    'accessibility: ' + JSON.stringify(accessibility),
     'output:',
     '  dir: ' + JSON.stringify(outputDir),
     '  filename: ' + name + '.html',
@@ -43,13 +44,24 @@ try {
   fs.writeFileSync(d3, 'window.d3 = {};\n', 'utf8');
   fs.writeFileSync(plot, 'window.Plot = {};\n', 'utf8');
 
-  const offline = makeRecipe(root, 'offline');
+  const accessibility = {
+    alt_text: 'Rates "A" & "B"',
+    long_description: 'Series A & B: 1 < 2.\nThe maximum is 2.'
+  };
+  function checkDescription(html) {
+    assert.ok(html.includes('<div id="chart" role="img" aria-label="Rates &quot;A&quot; &amp; &quot;B&quot;" aria-describedby="chart-description"></div>'));
+    assert.ok(html.includes('<p id="chart-description">Series A &amp; B: 1 &lt; 2.\nThe maximum is 2.</p>'));
+    assert.equal((html.match(/id="chart-description"/g) || []).length, 1);
+  }
+
+  const offline = makeRecipe(root, 'offline', accessibility);
   run(offline.file, ['--offline-assets', assets]);
   const html = fs.readFileSync(path.join(offline.outputDir, 'offline.html'), 'utf8');
   assert.ok(html.includes('offline.d3.min.js'));
   assert.ok(html.includes('offline.plot.umd.min.js'));
   assert.ok(html.includes('const Plot = window.Plot'));
   assert.ok(!html.includes('cdn.jsdelivr.net'));
+  checkDescription(html);
   const manifest = JSON.parse(fs.readFileSync(path.join(offline.outputDir, 'offline.manifest.json'), 'utf8'));
   assert.equal(manifest.offline_assets_copied, true);
   assert.equal(manifest.external_dependencies.length, 2);
@@ -71,14 +83,23 @@ try {
   assert.ok(refused.stderr.includes('different bytes'));
   assert.equal(fs.readFileSync(path.join(offline.outputDir, 'offline.html'), 'utf8'), originalHtml);
 
-  const online = makeRecipe(root, 'online');
+  const online = makeRecipe(root, 'online', accessibility);
   run(online.file);
   const onlineHtml = fs.readFileSync(path.join(online.outputDir, 'online.html'), 'utf8');
   assert.ok(onlineHtml.includes('cdn.jsdelivr.net'));
+  checkDescription(onlineHtml);
   const onlineManifest = JSON.parse(fs.readFileSync(path.join(online.outputDir, 'online.manifest.json'), 'utf8'));
   assert.equal(onlineManifest.offline_assets_copied, false);
   assert.equal(onlineManifest.external_dependencies[0].required_at_view_time, true);
-  console.log(JSON.stringify({tests: ['offline', 'no-remote-import', 'byte-identities', 'conflicting-output-rejected', 'online-default'], passed: 5}));
+  for (const [name, settings] of [['legacy', {}], ['blank', {long_description: '   '}]]) {
+    const fixture = makeRecipe(root, name, settings);
+    run(fixture.file);
+    const result = fs.readFileSync(path.join(fixture.outputDir, name + '.html'), 'utf8');
+    assert.ok(result.includes('id="chart" role="img" aria-label="offline-test"'));
+    assert.ok(!result.includes('aria-describedby'));
+    assert.ok(!result.includes('id="chart-description"'));
+  }
+  console.log(JSON.stringify({tests: ['offline', 'no-remote-import', 'byte-identities', 'conflicting-output-rejected', 'online-default', 'offline-description', 'online-description', 'absent-description', 'blank-description'], passed: 9}));
 } finally {
   fs.rmSync(root, {recursive: true, force: true});
 }
