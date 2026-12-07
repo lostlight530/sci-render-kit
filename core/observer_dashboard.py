@@ -5,14 +5,15 @@
 The historical module name ``observer_dashboard`` is retained for import
 compatibility. The implementation records caller-supplied interaction events and
 caller-supplied metrics in bounded deques, then exposes descriptive aggregates.
-It does not observe users by itself, infer comprehension, run a real-time server,
+All interaction counts and target proportions describe the retained window,
+not lifetime totals. It does not observe users by itself, infer comprehension, run a real-time server,
 or establish causal effects of visualization choices.
 """
 
 from __future__ import annotations
 
 import time
-from collections import defaultdict, deque
+from collections import Counter, deque
 from dataclasses import dataclass, field
 from typing import Any, Callable, Deque, Dict, List
 
@@ -59,16 +60,12 @@ class ObserverEffectDashboard:
         self.window_size = window_size
         self._interactions: Deque[InteractionEvent] = deque(maxlen=window_size)
         self._comprehension: Deque[ComprehensionMetric] = deque(maxlen=window_size)
-        self._element_focus: Dict[str, int] = defaultdict(int)
-        self._event_type_counts: Dict[str, int] = defaultdict(int)
         self._render_callbacks: List[Callable[[Dict[str, Any]], None]] = []
         self._signals: List[dict] = []
 
     def record_interaction(self, event: InteractionEvent) -> None:
         """Record one supplied event and update descriptive counts."""
         self._interactions.append(event)
-        self._element_focus[event.target_element] += 1
-        self._event_type_counts[event.event_type] += 1
         self._derive_signals(event)
 
     def record_comprehension(self, metric: ComprehensionMetric) -> None:
@@ -106,11 +103,9 @@ class ObserverEffectDashboard:
         self._render_callbacks.append(callback)
 
     def focus_distribution(self) -> Dict[str, float]:
-        """Return interaction-count proportions by target element."""
-        total = sum(self._element_focus.values())
-        if total == 0:
-            return {}
-        return {element: count / total for element, count in self._element_focus.items()}
+        """Return target proportions for the retained interaction window."""
+        counts = Counter(event.target_element for event in self._interactions)
+        return {element: count / len(self._interactions) for element, count in counts.items()}
 
     def interaction_activity_score(self) -> float:
         """Return a project heuristic activity score in [0,1], not engagement truth."""
@@ -136,11 +131,11 @@ class ObserverEffectDashboard:
         return {
             "profile": self.PROFILE,
             "total_interactions": len(self._interactions),
-            "unique_elements": len(self._element_focus),
+            "unique_elements": len({event.target_element for event in self._interactions}),
             "focus_distribution": self.focus_distribution(),
             "interaction_activity_score": self.interaction_activity_score(),
             "metric_values": self.comprehension_trend(),
-            "event_type_counts": dict(self._event_type_counts),
+            "event_type_counts": dict(Counter(event.event_type for event in self._interactions)),
             "recent_signals": self._signals[-5:],
             "generated_at_unix": time.time(),
             "semantics": {
@@ -163,6 +158,4 @@ class ObserverEffectDashboard:
     def reset(self) -> None:
         self._interactions.clear()
         self._comprehension.clear()
-        self._element_focus.clear()
-        self._event_type_counts.clear()
         self._signals.clear()
