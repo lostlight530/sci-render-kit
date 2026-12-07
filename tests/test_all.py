@@ -23,6 +23,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from backends import matplotlib_adapter
 from core.accessibility import PROFILE as ACCESSIBILITY_PROFILE
 from core.figure_evidence import PROFILE as FIGURE_EVIDENCE_PROFILE, build_figure_evidence, file_sha256
+from core.observer_dashboard import InteractionEvent, ObserverEffectDashboard
 from core.projection import PCAProjection, ProjectionMetrics, TSNEProjection
 from core.uncertainty_legend import UncertaintyBound
 from sci_render import _rule_index, has_errors, main as render_main
@@ -222,6 +223,26 @@ class TestFigureEvidence(unittest.TestCase):
 
 
 class TestExperimentalHonesty(unittest.TestCase):
+    def test_experimental_telemetry_counts_only_retained_interactions(self):
+        dashboard = ObserverEffectDashboard(window_size=2)
+        dashboard.record_interaction(InteractionEvent("hover", target_element="old"))
+        dashboard.record_interaction(InteractionEvent("click", target_element="current"))
+        dashboard.record_interaction(InteractionEvent("click", target_element="current"))
+
+        result = dashboard.dashboard_data()
+        self.assertEqual(result["profile"], "sci-render-kit/interaction-telemetry")
+        self.assertEqual(result["total_interactions"], 2)
+        self.assertEqual(result["unique_elements"], 1)
+        self.assertEqual(result["focus_distribution"], {"current": 1.0})
+        self.assertEqual(result["event_type_counts"], {"click": 2})
+
+        dashboard.reset()
+        result = dashboard.dashboard_data()
+        self.assertEqual(result["total_interactions"], 0)
+        self.assertEqual(result["unique_elements"], 0)
+        self.assertEqual(result["focus_distribution"], {})
+        self.assertEqual(result["event_type_counts"], {})
+
     def test_uncertainty_bound_does_not_default_to_confidence_interval(self):
         bound = UncertaintyBound(
             value=10.0,
