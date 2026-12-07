@@ -1,0 +1,58 @@
+# 2026-Q4 / 11 — monthly research reconstruction | 11 月科研历史叙事
+
+## Time and method identity | 时间、方法与身份
+
+- Repository / 仓库: `lostlight530/sci-render-kit`; related stage / 关联阶段: `L / 2026-Q4`
+- Historical window / 事件窗: `2026-11-01 00:00:00 ≤ t < 2026-12-01 00:00:00 Asia/Shanghai`（UTC+08:00）；事件按可核验的公开发布时间或 Git 合并时间入窗，不按文件日期推断执行
+- Reconstructed / 实际重建日期: `2026-12-07`; fixed inspection base / 查验基线: [`4714e5352b0e12881d41389df464440ac6b88e98`](https://github.com/lostlight530/sci-render-kit/commit/4714e5352b0e12881d41389df464440ac6b88e98)
+- Record type / 记录类型: `RETROSPECTIVE / SOURCE_BOUNDED`，不是当月原生执行、D30 终态审计、自然月正式结算、Stage L 收口或对既有状态的更正
+- Method / 核验方法: inspect first-parent main history in the fixed window, select merged diffs and retained owner records, then compare them with two publisher-owned release records sampled for packaging, visual semantics and downstream handoff / 读取当期主线第一父链，选取合并差分与保留的权威记录，再以两个发布者原始版本对象对照包装、视觉语义与接收边界
+- The first-parent Git window contains 98 commits by committer time; this is neither the PR count nor the number of research executions. Selection is not an exhaustive literature, software release or runtime survey
+- 按提交者时间筛选，第一父链有 98 个提交；它不是 PR 数，也不是研究执行次数。本文的选样不代表穷尽文献、版本发布或运行状态
+
+## Thesis | 主线：从输出可见到可解释、可交接
+
+October's selected cases showed that host resizing and compiler alignment can change a figure without a change to the data. The November evidence adds two distinct gates: the bytes the repository actually delivered must stay traceable, and the downstream form must retain the information needed to interpret the figure. A visually successful export satisfies neither gate by itself
+
+10 月选样说明，宿主布局和编译器对齐行为可以在数据不变时改变图形。11 月增加了两个独立关口：仓库实际交付的文件须能追溯，接收方还须获得足以解释图形的内容。图画出来了，并不自动跨过其中任何一道关口
+
+## Selected publisher evidence | 选定的上游一手证据
+
+### 2026-11-06 Shanghai — Observable Plot v0.6.19 | 分发契约与 API 类型
+
+- **Source / 来源:** [Observable Plot v0.6.19 release](https://github.com/observablehq/plot/releases/tag/v0.6.19), published / 发布时间 `2026-11-05T22:27:53Z`（上海 11 月 6 日）
+- **Publisher statement:** The release records fixes to package exports and typing for a null scale transform, plus documentation of frame anchors
+- **发布者声明：**该版本修正包的 exports 与空比例尺变换的类型声明，并补充 frame anchor 文档
+- **Inference:** Distribution entry points, type contracts and visual configuration have separate identities. A pinned package, resolved entry point and receiver environment are better replay inputs than a package name alone. A packaging correction does not imply any change to the HTML wrapper's treatment of author-supplied descriptions
+- **限定解释：**分发入口、类型契约、视觉配置各有身份。仅记包名不足以回放，还要保留解析到的入口、精确版本与接收环境。包分发修复不证明本仓 HTML 包装层的作者长描述已经被交付
+- **Unknown / 未验证:** No November local execution of this release is asserted; no dependency upgrade or proof of rendering/accessibility equivalence / 不声称 11 月在本仓执行过此版本，不据此升级依赖，也不推断版本间渲染或无障碍等价
+
+### 2026-11-28 Shanghai — Plotly.js v4.3.1 | 可视语义不等于数据不变
+
+- **Source / 来源:** [Plotly.js v4.3.1 release](https://github.com/plotly/plotly.js/releases/tag/v4.3.1), published / 发布时间 `2026-11-28T00:09:39Z`
+- **Publisher statement:** The release reports fixes to vertical Sankey node positioning, category-hover content and overlapping axis range breaks; this reconstruction selects those examples because the interpreted relationship, hovered value or visible interval may change without the input bytes changing
+- **发布者声明：**该版本修复垂直 Sankey 节点位置、分类轴悬停内容与重叠的轴区间断点；选取这三项，是因为即使数据字节不变，也可能改变读者看到的关系、数值或可见时间段
+- **Inference:** A useful future comparison fixes spec, data, renderer version, viewport and interaction state, then checks exact rendered/interaction expectations instead of treating file creation or pixel similarity alone as semantic equivalence
+- **限定解释：**后续若做比较，应固定图规、数据、渲染器版本、视口和交互状态，再对明确的图形或交互预期复核；不能把生成文件或像素相似当成语义等价
+- **Unknown / 未验证:** Different renderer family from Observable Plot; no local deployment, cross-backend parity, end-user effect or independent reproduction is inferred from this release / 两者是不同渲染器家族；不从发行说明推断本仓采用、跨后端一致、真实用户影响或独立复现
+
+## Repository chronology | 仓库记录与演化
+
+| Shanghai date / 日期 | Retained event / 已交付事件 | Evidentiary significance and limit / 证据价值与边界 |
+|---|---|---|
+| 11-05 | [#211](https://github.com/lostlight530/sci-render-kit/pull/211), merge `a35eb182477afb06a58e832fad4102ccc2147ff4` | Aligns the final render-manifest identity with figure evidence and keeps the accessibility profile stable / 统一最终渲染清单身份与图形证据，保持无障碍格式标识稳定；文件身份一致不代表科学声明成立 |
+| 11-15–17 | [#252](https://github.com/lostlight530/sci-render-kit/pull/252), [#255](https://github.com/lostlight530/sci-render-kit/pull/255) | A reconciled negative-case method and a bilingual figure handoff make interpretation and exclusions reviewable / 负例方法和双语交接让解释与排除条件可复核；维护文档不构成新的用户研究或出版验收 |
+| 11-25 | [#279](https://github.com/lostlight530/sci-render-kit/pull/279), merge `0d16ee28d20c840b4c1e267e9c1cdea7e72cad8e` | Stages Matplotlib files using exclusively created temporaries; adapter/base diffs and integration tests are retained / Matplotlib 改为独占临时文件暂存；保留适配器、基础实现和集成测试，不将路径修正当成科学验证 |
+| 11-26 | [#283](https://github.com/lostlight530/sci-render-kit/pull/283), merge `436992cc67eff0145af393dedc73220c0ced4e4a` | Rejects lossy claim-reference and inference shapes at the communication boundary; prevents inputs being silently interpreted as something weaker / 明确拒绝会丢失声明引用或推断含义的结构，避免传入信息被悄然降格；拒绝无效输入不证明接受的声明为真 |
+| 11-30 08:20:35 | [#293](https://github.com/lostlight530/sci-render-kit/pull/293), merge `a5369628295eadcc6fccfbf0ad2c44bdf1dcc9b6` | October–November maintenance reconciliation was recorded as-of the morning cutoff, not the end of the calendar month / 10–11 月对账是当日早间截面，不是自然月全日结算 |
+| 11-30 10:37:41–11:51:00 | [#295](https://github.com/lostlight530/sci-render-kit/pull/295), [#297](https://github.com/lostlight530/sci-render-kit/pull/297), [#298](https://github.com/lostlight530/sci-render-kit/pull/298) | Original A2 strengthens documentary custody; later routing and the periodic delivery receipt keep D7/D10/D14 with their original scopes and cutoffs / 原始 A2 补强书面证据归属；后继导航与周期交付回执保留 D7/D10/D14 的原始截止点，不补算新的原生执行 |
+| 11-30 17:05:57–19:01:53 | [#299](https://github.com/lostlight530/sci-render-kit/pull/299), [#300](https://github.com/lostlight530/sci-render-kit/pull/300) | Dependency errors and cross-platform interpreter selection were corrected; a separate cloud acceptance recorded scoped delivery and retention, with main checks `NOT_OBSERVED`, not CI PASS / 修正依赖错误及跨平台解释器选择；另一次云端验收仅核验交付与保留，main 检查为未观测，不能写 CI 通过 |
+
+## Evidence delta and month-to-quarter relation | 证据变化与季度关系
+
+- **Strengthened / 增强：**Exact artifact identity, validity checks at the communication boundary and preserved retention receipts make a handoff more inspectable / 文件身份、传播边界输入校验和保留回执增强了交接的可复核性
+- **Not strengthened / 未增强：**A validator cannot establish entailment, calibrated uncertainty, scientific validity, browser/assistive-technology equivalence, publisher acceptance or independent reproduction / 校验器无法证明论证蕴含、误差校准、科学正确、浏览器或辅助技术等价、出版认可或独立复现
+- **Counterexample to promotion / 不晋升的反例：**The [original November A2](../annotations/2026-11-30_A2_MONTH_RELATION.md) records a blocked checkout and explicitly did not execute the native checker, full suite, CLI or renderer. Its evidence can be inherited only as bounded documentary evidence, regardless of later delivery acceptance / 原始 A2 明确记录检出受阻及原生检查、全套测试、CLI、渲染器未执行；后来交付验收也不能把这份 A2 提升为运行证据
+- **Audit timing / 审计时钟：**The [periodic delivery receipt](../../../historical-audits/01-corrections-and-errata/2026-11-30--periodic-delivery-and-cutoff--reconciliation.md) verifies retained files for D7/D10/D14. D10 and D14 are explicitly AS_OF, and this evidence cannot establish D30 or natural-month closure / 周期交付回执核验 D7/D10/D14 文件保留，D10 与 D14 明确为截面，不据此认定 D30 或自然月关闭
+- **Preservation / 保留：**The [original October reconstruction](MONTH_2026_10_RECONSTRUCTION.md) and [Stage L protocol](STAGE_BRIEF.md) keep the October source cutoff and original object selection. The two November publisher records are additional retrospective context, not backdated October Stage objects. Stage L remains `IN_PROGRESS` / 10 月原始重建与 Stage L 保持原始截止及选样；11 月两项上游证据是另列的回顾材料，不倒填进 10 月对象；Stage L 仍在进行
+- **Next validation / 下次验证：**Use one fixed recipe/data set, pin the relevant renderer and runtime, record artifacts and viewport/interaction context, and test visual interpretation, equivalent text and receiver acceptance as separate outcomes. This is a proposed protocol, not a November receipt. Any December implementation/validation has December attribution / 固定一套配方与数据，锁定对应渲染器和运行时，保留产物、视口与交互上下文，分别核验图形语义、等效文字及接收方结果；这是后续方案，不是 11 月执行回执，任何 12 月代码或测试均归属 12 月
