@@ -1,4 +1,4 @@
-# 2026-Q4 / 11 — monthly research reconstruction | 11 月科研历史叙事
+# 2026 年 11 月｜全球科研图形如何渲染、解读与交付 / Global scientific visualization and communication
 
 ## Time and method identity | 时间、方法与身份
 
@@ -6,9 +6,18 @@
 - Historical window / 事件窗: `2026-11-01 00:00:00 ≤ t < 2026-12-01 00:00:00 Asia/Shanghai`（UTC+08:00）；事件按可核验的公开发布时间或 Git 合并时间入窗，不按文件日期推断执行
 - Reconstructed / 实际重建日期: `2026-12-07`; fixed inspection base / 查验基线: [`4714e5352b0e12881d41389df464440ac6b88e98`](https://github.com/lostlight530/sci-render-kit/commit/4714e5352b0e12881d41389df464440ac6b88e98)
 - Record type / 记录类型: `RETROSPECTIVE / SOURCE_BOUNDED`，不是当月原生执行、D30 终态审计、自然月正式结算、Stage L 收口或对既有状态的更正
-- Method / 核验方法: inspect first-parent main history in the fixed window, select merged diffs and retained owner records, then compare them with two publisher-owned release records sampled for packaging, visual semantics and downstream handoff / 读取当期主线第一父链，选取合并差分与保留的权威记录，再以两个发布者原始版本对象对照包装、视觉语义与接收边界
+- Method / 核验方法: inspect first-parent main history in the fixed window, select merged diffs and retained owner records, and compare with original publisher releases and a standards-body charter on distribution, visual semantics and accessible handoff / 读取当期主线第一父链，选取合并差分及保留记录，另以发布者版本和标准组织章程比较分发、视觉语义及无障碍交付
 - The first-parent Git window contains 98 commits by committer time; this is neither the PR count nor the number of research executions. Selection is not an exhaustive literature, software release or runtime survey
 - 按提交者时间筛选，第一父链有 98 个提交；它不是 PR 数，也不是研究执行次数。本文的选样不代表穷尽文献、版本发布或运行状态
+- Editorial revision / 本次修订: `2026-12-10` (Asia/Shanghai); selected international original sources lead the narrative; repository history is comparison only / 国际公开一手来源为主，本仓历史仅作对照；不改变 11 月事件窗、10 月阶段登记或历史执行状态
+
+## 全球科研可视化与无障碍 / Global scientific visualization and accessibility
+
+### 11 月 5 日｜W3C：画出来与被辅助技术读到是两回事
+
+[W3C SVG 工作组章程](https://www.w3.org/2026/11/svgwg-charter.html)从 11 月 5 日生效，列明 SVG Accessibility API Mappings 的工作，关注图表等 SVG 内容怎样向辅助技术暴露语义。章程和所列草案不是新发布的正式标准，也不是对任何现有图的验收。对于同一张科研图，SVG 能显示、浏览器能暴露名称与描述、读者能完成比较任务，是三个不同的检查
+
+The [W3C SVG Working Group charter](https://www.w3.org/2026/11/svgwg-charter.html), effective November 5, identifies accessibility mappings for SVG graphics such as charts. A charter and its listed draft neither establish a newly finalized standard nor certify a figure. Visible pixels, names and descriptions exposed through the browser, and a reader's ability to perform the intended comparison require separate checks
 
 ## Thesis | 主线：从输出可见到可解释、可交接
 
@@ -36,7 +45,13 @@ October's selected cases showed that host resizing and compiler alignment can ch
 - **限定解释：**后续若做比较，应固定图规、数据、渲染器版本、视口和交互状态，再对明确的图形或交互预期复核；不能把生成文件或像素相似当成语义等价
 - **Unknown / 未验证:** Different renderer family from Observable Plot; no local deployment, cross-backend parity, end-user effect or independent reproduction is inferred from this release / 两者是不同渲染器家族；不从发行说明推断本仓采用、跨后端一致、真实用户影响或独立复现
 
-## Repository chronology | 仓库记录与演化
+### 从十月到十一月｜图形交付的三种故障
+
+十月的 Plotly.js 缩放观察与 Vega-Lite 图像标记对齐案例说明，数据没变，布局仍会改变图的读法。十一月，Observable Plot 先给出一个**分发层**反例：导出入口变了，不代表视觉或无障碍变了；Plotly.js 则给出**解释层**反例：Sankey 节点位置、悬停值与轴区间修正能改变读者从图里取得的关系；W3C 的工作再提醒还有**可达层**，即这些信息能否由不同用户读取。三个层次不应靠一次截图或单个文件摘要验收
+
+October's Plotly.js resize case and Vega-Lite image-alignment case showed that unchanged inputs can yield a different reading. November adds three ways to audit a deliverable: the loadable entry point in Observable Plot, the positions or values a reader can see in Plotly.js, and the information a person can obtain through accessible output. Pin the shipped asset, check the intended visual or interaction result, and inspect the accessible representation as distinct outcomes
+
+## Repository comparison | 本仓对照
 
 | Shanghai date / 日期 | Retained event / 已交付事件 | Evidentiary significance and limit / 证据价值与边界 |
 |---|---|---|
