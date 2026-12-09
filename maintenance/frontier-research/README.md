@@ -97,7 +97,7 @@ The hierarchy is category-aware Research Parts within a three-month Stage, fed b
 
 ## Native 2026 research continuation (dated 2026-10-19)
 
-Subject-specific Research Parts **within** each quarter remain distinct from monthly chronology and the annual/cross-year synthesis layers. Stage I/J/K are retrospective, `SOURCE_BOUNDED` native documentary research, not independent experiments; Stage L is open through 2026-10-19 only.
+Subject-specific Research Parts **within** each quarter remain distinct from monthly chronology and the annual/cross-year synthesis layers. Stage I/J/K are retrospective, `SOURCE_BOUNDED` native documentary research, not independent experiments; Stage L remains open for 2026-Q4. October 19 is the source cutoff of the original Stage Brief, not the end of the stage; the separately dated November reconstruction below is retrospective, not an extension of that original observation or a quarter close.
 
 - [Stage I / 2026-Q1](stage-i-2026-q1/STAGE_SYNTHESIS.md) · [Stage J / 2026-Q2](stage-j-2026-q2/STAGE_SYNTHESIS.md) · [Stage K / 2026-Q3](stage-k-2026-q3/STAGE_SYNTHESIS.md)
 - [Stage L / Q4 OPEN brief](stage-l-2026-q4/STAGE_BRIEF.md) · [October reconstruction](stage-l-2026-q4/MONTH_2026_10_RECONSTRUCTION.md) · [November retrospective / 11 月回顾](stage-l-2026-q4/MONTH_2026_11_RECONSTRUCTION.md) (2026-12-07 reconstruction; not a stage or calendar-month close)
