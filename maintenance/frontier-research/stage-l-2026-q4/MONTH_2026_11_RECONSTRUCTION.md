@@ -51,6 +51,26 @@ October's selected cases showed that host resizing and compiler alignment can ch
 
 October's Plotly.js resize case and Vega-Lite image-alignment case showed that unchanged inputs can yield a different reading. November adds three ways to audit a deliverable: the loadable entry point in Observable Plot, the positions or values a reader can see in Plotly.js, and the information a person can obtain through accessible output. Pin the shipped asset, check the intended visual or interaction result, and inspect the accessible representation as distinct outcomes
 
+## Longitudinal continuity
+
+**2024 年至 2026 年 11 月 / 2024 to November 2026** · Added / 增补 `2026-12-10` Asia/Shanghai. This is a forward comparison against the [October 19 cross-year baseline](../longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-10-19.md), not a change to its cutoff or a Stage L close / 接续十月十九日跨年截面，不改变原档截止点，不结算 L 阶段
+
+**研究问题 / Question:** 怎样确认一张科研图不仅能显示，还把研究者意图表达的关系、区间和不确定性传给接收方？ / What would show that a figure preserves its intended comparison for a recipient?
+
+**2024 · 让信息可以换一种方式读取 / Make an alternative representation inspectable.** [Chart4Blind 初版论文](https://arxiv.org/abs/2403.06693v1)以位图折线图为对象，研究如何转为可向屏幕阅读器和触觉媒介呈现的 SVG；[2024 年综述](../longitudinal/LONGITUDINAL_SYNTHESIS_2024.md)把这一问题放在图形证据与不确定性表达旁。研究特定图种不等于任意科研图都能无损转换，画面相似也不能说明替代表示传达了同一信息
+
+[Chart4Blind v1](https://arxiv.org/abs/2403.06693v1) studies an alternative representation for bitmap line charts. It is a bounded case for asking which values and relationships are recoverable, not evidence that arbitrary scientific figures can be converted faithfully
+
+**2025 · 把绘图库、图规和实际渲染器分开 / Identify the wrapper, grammar and renderer separately.** [Altair 6.0.0](https://github.com/vega/altair/releases/tag/v6.0.0)发布说明明确其编译目标是 Vega-Lite 6.1.0；[2025 年综述](../longitudinal/LONGITUDINAL_SYNTHESIS_2025.md)把这类依存关系与浏览器导出、后端和交互状态一同辨认。包装库版本可以帮助定位生成路径，无法单独保证浏览器解释一致
+
+[Altair 6.0.0](https://github.com/vega/altair/releases/tag/v6.0.0) records an exact Vega-Lite compilation target. That helps trace how the specification was produced, but doesn't fix the browser, interaction state or accessible representation that a recipient experiences
+
+**2026 年 10→11 月 · 分立三道验收 / Test three independent outcomes.** 十月的自适应布局与标记对齐案例已说明数据不变、呈现却能改变。十一月可进一步逐层问：包能否加载、读者通过轴和悬停读到的关系是否正确、辅助技术能否取得关键名称和描述。以一张固定数据与图规的图为例，可分别记录加载的字节、特定交互状态下显示的值和可访问性树。如果屏幕上数值正确而辅助技术没有等效描述，渲染检查仍可通过，但可达性检查没有通过
+
+October's layout and alignment cases showed why unchanged data does not guarantee unchanged interpretation. November's releases and charter let the analysis distinguish a loadable artifact, a semantically correct reading, and a usable alternative. A fixed recipe can be compared at all three levels. This is a testable distinction, not evidence of browser parity, publisher acceptance or accessibility certification
+
+跨期叙事追踪的是证据问题，不暗示这些外部项目彼此导致变化，也不代表全域普及 / This follows an evidence question across periods, not a causal chain between projects or a claim of field-wide adoption
+
 ## Repository comparison | 本仓对照
 
 | Shanghai date / 日期 | Retained event / 已交付事件 | Evidentiary significance and limit / 证据价值与边界 |
