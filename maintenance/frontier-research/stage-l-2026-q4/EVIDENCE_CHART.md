@@ -16,3 +16,14 @@ The selected objects share a **provenance boundary** but not a common experiment
 - Unsupported: release announcements => independent conformity; public documentation => successful local reproduction; same vendor sources => independent confirmation.
 - Missing: measured downstream adoption, release-by-release controlled output comparison, independent specialist review, `sci-render-kit` runtime/contract audit.
 - Schema/format/SDK changes can be incompatible or source-specific; no forced equivalence judgment.
+
+## December 10 extraction / 12 月 10 日证据对照
+
+[December supplement](STAGE_BRIEF.md) adds the variables `failure locus`, `control shape`, and `observable acceptance` for the December comparison. October rows are not recoded. Charting is descriptive and same-producer; no combined scores or execution measurements
+
+| Finding · object | Observable source fact | Locus and control | Not established |
+|---|---|---|---|
+| F-L3 · O-LD01 | S-LD01 announces gallery replay; S-LD01a changes nested JSON schema and conversion handling | Loader: preserve array/object identity distinct from scalar strings | Browser replay performed, chart encoding parity, independent reproduction |
+| F-L4 · O-LD02 | S-LD02 lists null fix; S-LD02a includes mark mapping, grouped null/negative fixture and SVG snapshot | Geometry: distinguish missing, zero and genuinely negative inputs | Universal null handling, output equality, no downstream effect |
+
+The paths are complementary failure loci, not equivalent experiments: browser availability could improve while input fidelity remains unchanged, and correct structured types do not guarantee correct mark placement. Source IDs resolve in the [additive register](SOURCE_OBJECT_REGISTER.md); publisher fixture presence is not a new local result

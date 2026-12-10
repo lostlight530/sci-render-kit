@@ -28,4 +28,11 @@
 ## Review disposition
 `PARTIAL_REVIEW_ONLY — STAGE_L_NOT_CLOSED`.
 
-The October month remains OPEN; November/December are future; no Stage L synthesis, final handoff or FRONTIER_STAGE_COMPLETE is permitted.
+At the 2026-10-19 review checkpoint October remained OPEN and November/December were then future. That review did not permit Stage L synthesis, final handoff or FRONTIER_STAGE_COMPLETE.
+
+## December 10 bounded review / 12 月 10 日有边界复核
+
+- Reviewed [December supplement](STAGE_BRIEF.md), register/chart and navigation as `SAME_PRODUCER_REVIEW / SOURCE_BOUNDED`, not peer review or a runtime test
+- Temporal check: publication dates belong to December Shanghai; earlier PR dates do not. Coverage concerns selected publisher records only, not all December releases
+- Interpretation check: Altair's browser gallery does not validate nested JSON for every example; G2's checked-in fixture does not prove cross-runtime output, accessibility, scientific truth, or transfer
+- Given no controlled replay/artifact comparison and no independent reviewer, hold all execution/conformance claims. December remains `AS_OF`, Stage L remains `IN_PROGRESS / QUARTER_OPEN`; no synthesis or final handoff

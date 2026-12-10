@@ -6,3 +6,7 @@
 - Responsible human/governance context: maintenance request in the ongoing project conversation; authorship of upstream release objects belongs to their respective projects; independently verified responsible scholarly authorship `UNKNOWN`.
 - No claim of human independent review, scientific peer review, signed attestation, sandbox execution, local test or experimental reproduction.
 - Source cutoff 2026-10-19; Stages A–H and earlier longitudinal records left intact.
+
+## December 10 addition / 12 月 10 日增量
+
+The non-scheduled maintenance on 2026-12-10 Asia/Shanghai used an assistant and public GitHub source reads to select/extract two versioned records, compare evidence boundaries, and do same-producer document review. Publisher release, patch, fixture and snapshot authorship remains upstream. No independent scholarly reviewer, rerun, local render, or formal approval is asserted for [December supplement](STAGE_BRIEF.md)

@@ -107,6 +107,12 @@ Subject-specific Research Parts **within** each quarter remain distinct from mon
 
 Earlier index assertions `Stage I NOT_EVIDENCED` are **historical observations at their own as-of time**; this dated research adds new native artifacts but does not retroactively claim previously executed Stage I runs. `Source release announcement != repository execution`, `same-producer review != independent validation`, `Q4 month != completed quarter`.
 
+### December 10 continuation / 12 月 10 日续研
+
+- [Stage L December 10 supplement / 输入语义与图形重演](stage-l-2026-q4/STAGE_BRIEF.md)
+- [Object/source register](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md) · [Evidence chart](stage-l-2026-q4/EVIDENCE_CHART.md) · [Review](stage-l-2026-q4/RESEARCH_REVIEW.md)
+- Non-scheduled, `SOURCE_BOUNDED`; no change to the frozen October 19 selection or quarterly/annual closure status
+
 ## 2026 Plotly wrapper supplementary release evidence (2026-10-19)
 
 - [Additional January and September Plotly.py release records](annotations/expansion/2026-10-19_STAGE_I_K_PLOTLY_WRAPPER_SOURCE_DELTA.md) — wrapper/template, dtype and conversion identity beyond the original Stage I/K selected sources; preserves original month/Stage owners without a silent method change.
