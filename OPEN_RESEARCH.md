@@ -157,6 +157,10 @@ Preserve historical Stage/maintenance records. Correct current interpretation fo
 
 Use `OPEN_RESEARCH.md` for research-method/positioning changes and `RESEARCH_TEMPLATE.md` for new research records. State data/figure/recipe/backend identities, procedures and checks actually executed, raw observations, unresolved interpretation risk, and historical impact.
 
+A reviewer may confirm figure bytes or a sidecar without rerendering, inspecting the visual result or checking accessibility. When claiming independent acceptance, name the tested backend, output target and assessed property; publication or merge does not transfer that result to other targets
+
+审阅者可只核对图形字节或证据侧车，不等于复渲染、检查视觉结果或核验无障碍。声称独立验收时，须写明实测后端、输出目标和所查属性；发布或合并不把结果推广给其他目标
+
 ## Permanent boundary
 
 ```text

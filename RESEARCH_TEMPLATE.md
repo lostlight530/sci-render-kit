@@ -213,6 +213,8 @@ Complete when this record produces a reusable artifact or reports a rerun; other
 - Comparison criterion and expected observable:
 - Produced artifact references and byte hashes, where applicable:
 - Observed comparison result and unresolved differences:
+- Verification scope and role / 核验范围与角色: producer readback, separate review or independent replay; name the exact revision and assessed input/recipe, backend and output target or figure property / 输入和配方、后端、输出目标或图形属性
+- Untested assumptions and independent acceptance status / 未测前提与独立验收状态: identify the public receipt when available; otherwise report `NOT_EXECUTED` or `UNKNOWN` as applicable
 
 Figure artifacts: identify recipe/data, backend/environment, rendered output and the corresponding figure-evidence sidecar when produced.
 

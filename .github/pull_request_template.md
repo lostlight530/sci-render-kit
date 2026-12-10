@@ -26,6 +26,8 @@ Keep rendering success, entailment, statistical validity, accessibility conforma
 
 List exact tests, render commands, schema/profile checks, accessibility checks, or external tools actually run and their observed results.
 
+For a research verification claim, identify the reviewed commit and evidence receipt, the verification role, and the exact scope. Separate verifying figure identity or metadata from independently checking rendered meaning, accessibility or publisher acceptance. Record independent acceptance only if it was actually performed; merge is a separate decision.
+
 ## Known limits / verification not performed
 
 List relevant backends, environments, publisher validators, accessibility audits, or scientific checks not exercised.
