@@ -86,6 +86,28 @@ Every instantiated stage records the specification/template version it used. Lat
 
 See [FIRST_BATCH_SPECIFICATION.md](FIRST_BATCH_SPECIFICATION.md) for the complete artifact relationships, completion rules, and authority boundaries.
 
+<a id="stage-research-history"></a>
+## A–L research history / A–L 阶段研究脉络
+
+Read this as a guide to the recorded research, not a list of repository releases or independent reproductions. A–K link to their archived syntheses; L links to the open brief. The 35 monthly reconstructions through November, source registers, reviews, and cross-year syntheses remain separately dated in the [longitudinal index](LONGITUDINAL_INDEX.md)
+
+这是研究脉络导读，不是本仓发布日志，也不代表独立复现实验。A–K 指向已归档的综合，L 指向开放阶段简报；截至 11 月的 35 份月度重建、选源、评审和跨年综合在[纵向索引](LONGITUDINAL_INDEX.md)保留各自日期
+
+| Stage / 阶段 | What it records / 记录重点 | Status / 状态 |
+| --- | --- | --- |
+| [A · 2024-Q1](stage-a-2024-q1/STAGE_SYNTHESIS.md) | Four evidence layers: source, encoding, rendering and communication / 四层图形证据：来源、编码、渲染与传播 | Archived synthesis / 已归档综合 |
+| [B · 2024-Q2](stage-b-2024-q2/STAGE_SYNTHESIS.md) | Versioned visual semantics, alternate access and invalid data / 版本化视觉语义、替代访问方式与无效数据 | Archived synthesis / 已归档综合 |
+| [C · 2024-Q3](stage-c-2024-q3/STAGE_SYNTHESIS.md) | Reactive state, renderer binding and audience-specific accessibility / 响应式状态、渲染器绑定与受众相关的无障碍 | Archived synthesis / 已归档综合 |
+| [D · 2024-Q4](stage-d-2024-q4/STAGE_SYNTHESIS.md) | Time-varying interaction, color and screen-reader presentation / 随时间变化的交互、颜色与屏幕阅读器呈现 | Archived synthesis / 已归档综合 |
+| [E · 2025-Q1](stage-e-2025-q1/STAGE_SYNTHESIS.md) | Plotly, Matplotlib and Vega-Lite renderer/version identity / Plotly、Matplotlib 与 Vega-Lite 的渲染及版本身份 | Archived synthesis / 已归档综合 |
+| [F · 2025-Q2](stage-f-2025-q2/STAGE_SYNTHESIS.md) | Wrapper migration, backend stabilization and delivery metadata / 包装器迁移、后端修复与交付元数据 | Archived synthesis / 已归档综合 |
+| [G · 2025-Q3](stage-g-2025-q3/STAGE_SYNTHESIS.md) | Wheel targets, browser export and tooltip semantics / Wheel 目标环境、浏览器导出与提示框语义 | Archived synthesis / 已归档综合 |
+| [H · 2025-Q4](stage-h-2025-q4/STAGE_SYNTHESIS.md) | Dependency floors, Plotly.js binding and Altair rerun stability / 依赖下限、Plotly.js 绑定与 Altair 重跑稳定性 | Archived synthesis / 已归档综合 |
+| [I · 2026-Q1](stage-i-2026-q1/STAGE_SYNTHESIS.md) | Vega-Lite tooltips and legends, Plotly interaction and export / Vega-Lite 提示框与图例、Plotly 交互与导出 | Archived synthesis / 已归档综合 |
+| [J · 2026-Q2](stage-j-2026-q2/STAGE_SYNTHESIS.md) | Axis bounds, multilingual text layout and selection identity / 轴边界、多语排版与选择状态身份 | Archived synthesis / 已归档综合 |
+| [K · 2026-Q3](stage-k-2026-q3/STAGE_SYNTHESIS.md) | Patch-level layout fixes, exporter migration and PDF clipping / 补丁级布局修正、导出器迁移与 PDF 裁切 | Archived synthesis / 已归档综合 |
+| [L · 2026-Q4](stage-l-2026-q4/STAGE_BRIEF.md) | Plotly.js, Vega-Lite, Altair and G2: figure meaning across handoff / Plotly.js、Vega-Lite、Altair 与 G2：交付前后图形语义 | OPEN / 未到期 |
+
 ## Dated annual and cross-year synthesis route (2026-10-19)
 
 The hierarchy is category-aware Research Parts within a three-month Stage, fed by dated month reconstructions; annual and cross-year syntheses compare mature Stages. Annual synthesis is not a separate Stage or evidence of new renderer execution.
@@ -106,6 +128,12 @@ Subject-specific Research Parts **within** each quarter remain distinct from mon
 - [2026-10-19 stage-registry/index reconciliation](corrections/RECONCILIATION_2026-10-19_STAGE_I_TO_L.md)
 
 Earlier index assertions `Stage I NOT_EVIDENCED` are **historical observations at their own as-of time**; this dated research adds new native artifacts but does not retroactively claim previously executed Stage I runs. `Source release announcement != repository execution`, `same-producer review != independent validation`, `Q4 month != completed quarter`.
+
+### December 10 continuation / 12 月 10 日续研
+
+- [Stage L December 10 supplement / 输入语义与图形重演](stage-l-2026-q4/STAGE_BRIEF.md)
+- [Object/source register](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md) · [Evidence chart](stage-l-2026-q4/EVIDENCE_CHART.md) · [Review](stage-l-2026-q4/RESEARCH_REVIEW.md)
+- Non-scheduled, `SOURCE_BOUNDED`; no change to the frozen October 19 selection or quarterly/annual closure status
 
 ## 2026 Plotly wrapper supplementary release evidence (2026-10-19)
 

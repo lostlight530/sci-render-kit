@@ -6,8 +6,15 @@
 - **Specification:** `2026-09-19-first-batch`
 - **Index period coverage (navigation as of 2026-10-28):** Stages A–L (`2024-Q1`–`2026-Q4`). The first registry table below lists **A–G**; Stage **H** is documented in a subsequent historical section, and Stages **I–L** in the later dated 2026-10-19 expansion. Source-bounded completion for earlier periods is not independent validation; Stage **L** remains `MONTH_OPEN / STAGE_NOT_COMPLETE` with selected October source cut at `2026-10-19`.
 - **Pre-2026 Stage A–H registry identity checkpoint:** `2026-10-04` (historical routing only; I–L extended on 2026-10-19)
-- **Current maintenance relation through:** 2026-11-12 — [Nov12 original independent A2](annotations/2026-11-12_A2_MONTH_RELATION.md) exact blob `209f2c04340d5f37f1c019b56133e3ffe26089ed`; November `OPEN`, Stage L `IN_PROGRESS`, O13/O14 original Oct19 versions retained. [Nov11 A2](annotations/2026-11-11_A2_MONTH_RELATION.md) exact blob `d6efab2e3d671151c878b2a762c2fb661c0e5736` remains historical. Current pointer is navigation only, not executable figure acceptance.
+- **Reader route / 阶段导读:** [A–L research history](README.md#stage-research-history) covers the archived research questions; the separately dated December note below is an open-stage research observation, not a maintenance close
+- **Historical independent A2 checkpoint (not current research coverage):** 2026-11-12 — [Nov12 original independent A2](annotations/2026-11-12_A2_MONTH_RELATION.md) exact blob `209f2c04340d5f37f1c019b56133e3ffe26089ed`; November `OPEN`, Stage L `IN_PROGRESS`, O13/O14 original Oct19 versions retained. [Nov11 A2](annotations/2026-11-11_A2_MONTH_RELATION.md) exact blob `d6efab2e3d671151c878b2a762c2fb661c0e5736` remains historical. Current pointer is navigation only, not executable figure acceptance.
 - **Previous current month relation preserved:** [Nov05 A2](annotations/2026-11-05_A2_MONTH_RELATION.md), retained with its original source-time and historical PR metrics.
+
+## Current frontier research navigation / 12 月 10 日非定时科研入口
+
+- [November retrospective](stage-l-2026-q4/MONTH_2026_11_RECONSTRUCTION.md)
+- [December 10 documentary supplement](stage-l-2026-q4/STAGE_BRIEF.md) · [source and object register](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md) · [evidence chart](stage-l-2026-q4/EVIDENCE_CHART.md)
+- The Nov12 pointer above belongs to the independent A2 maintenance stream. This section links non-scheduled research and is not a successor A2, a replacement 2026 baseline, or a final synthesis
 
 ## Boundary
 

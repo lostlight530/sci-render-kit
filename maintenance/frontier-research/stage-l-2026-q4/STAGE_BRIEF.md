@@ -10,7 +10,7 @@
 
 ## Rationale and relation to previous research
 Previous 2026 K Stage asked which release-state identity could be carried forward. This Stage tests a distinct 2026-Q4 object set without inheriting validation, adoption, or repository state.
-The quarter is incomplete; only published events through 2026-10-19 are eligible. November and December are deliberately not forecast or instantiated.
+At the original 2026-10-19 checkpoint the quarter was incomplete. Its initial selection was limited to published events through 2026-10-19; November and December were then outside its evidence window.
 
 ## Research questions
 1. Which exact scientific communication, versioned figure/rendering state, accessibility, reproducibility, uncertainty display and publisher transfer state changed in the selected upstream records for 2026-Q4?
@@ -36,3 +36,57 @@ Extract date/version, source family, release-described change, inferred evidence
 
 ## Review and guardrails
 render success != scientific validity; claim binding != entailment; uncertainty metadata != statistical validation; accessibility support != WCAG certification; checksum != independent reproduction. A same-producer methodological review is required before closed-stage conclusion; independent review and local execution are not implied.
+
+
+## December 10 non-scheduled continuation / 12 月 10 日非定时续研
+
+- Method: `TARGETED_EVIDENCE_SYNTHESIS + COMPARATIVE_TECHNICAL_STUDY`; evidence: `SOURCE_BOUNDED / AS_OF / DOCUMENTARY_ONLY`
+- December observation window begins `2026-12-01T00:00:00+08:00`; evidence cutoff `2026-12-10T05:49:20Z`; Shanghai date 2026-12-10
+- This dated supplement does not instantiate a new part, monthly reconstruction, monthly acceptance, scheduled task, or quarter close. The October selection and [November retrospective](MONTH_2026_11_RECONSTRUCTION.md) retain their own cutoffs
+
+### 1. Research question / 研究问题
+
+When an interactive chart can be rerun, what separate evidence is needed to show that its inputs and visual encoding retained their meaning? A runnable browser example is evidence about access to a reproduction path; output equivalence additionally requires checking the data parser, renderer, and artifact under pinned identities
+
+交互图能在浏览器打开，并不回答数组与对象是否被转成字符串、缺失值是否被画成数值，以及导出后是否还是同一个论点。这里沿数据读取和图元映射两个阶段分别检查
+
+### 2. Scope and eligibility / 范围与准入
+
+Include stable, versioned upstream releases published within the Shanghai window that exhibit a concrete, citable input-to-figure state distinction. An included release is one object; its notes and associated project diff are same-origin evidence at different levels. Upstream merged patches older than the window are implementation context for the selected release, not December merge events. Exclude untimed demonstrations or third-party repetitions; hold measured equivalence, accessibility and downstream use
+
+### 3. Search and selection actually performed / 实际选样
+
+| Route | Read on | Exact retrieval and limit |
+|---|---|---|
+| Selected upstream release streams | 2026-12-10 | GitHub REST `GET /repos/{owner}/{repo}/releases?per_page=12` for `vega/altair` and `antvis/G2`; fixed-tag records `/releases/tags/v6.4.0` and `/releases/tags/v5.4.9`; no full historical pagination |
+| Confirm implementation context | 2026-12-10 | Same providers' PR metadata and `/pulls/{number}/files`, #4205 and #7269; read the relevant loader/mark patches and tracked tests/assets; did not execute them |
+
+[Register](SOURCE_OBJECT_REGISTER.md) and [evidence chart](EVIDENCE_CHART.md) give the admitted identities and non-inheritance boundaries. Two different publisher families are independent origins for their own artifacts, not replications of a common claim
+
+### 4. Observations / 观察
+
+**F-L3 — Input typing can change before a figure exists.** [Altair v6.4.0](https://github.com/vega/altair/releases/tag/v6.4.0) describes a browser-editable gallery path and ships an upstream JSON loading change. [#4205](https://github.com/vega/altair/pull/4205/files) narrows schema construction for the Arrow path to CSV/TSV/Parquet and excludes pandas object columns containing lists or dictionaries from scalar string conversion. Project tests include array/object metadata for JSON. The gallery workflow and the parser change are distinct release features; the former does not verify the latter on each gallery example
+
+**F-L4 — A successfully drawn mark can still misrepresent missing data.** [AntV G2 v5.4.9](https://github.com/antvis/G2/releases/tag/v5.4.9) lists a null-to-unexpected-mark fix. [#7269](https://github.com/antvis/G2/pull/7269/files) adds a grouped interval fixture with null and negative values and changes coordinate treatment for an undefined interval value to use its baseline instead of the previous fallback. A tracked SVG is publisher-owned output evidence, not this repository's rerun or an independent sample of all missing-data cases
+
+**中文要点**：Altair 的证据落在数据读取，G2 的证据落在图元编码；数组与对象不退化为标量字符串，和缺测值不被画成某个数字，是两个不同的验收项。同一浏览器能打开两份示例，也不能在这两条不同运行线上推导速度、质量或无障碍能力的优劣
+
+### 5. Counterevidence and negative space / 反证与缺口
+
+A stable shape or an identical screenshot need not detect input coercion in fields not used by the displayed encodings. A type-preserving reader can still deliver a misleading chart when the mark stage gives missing values visible numeric meaning. Conversely, Altair's loader change does not imply a render defect in any named chart; the G2 fixture does not establish typed-loader fidelity. The reviewed routes supplied no common dataset, before/after execution receipts, accessibility tree, independent replication, or file transfer acceptance. No claim is made about sources outside those routes
+
+### 6. Bounded interpretation and next discriminator / 结论及复验条件
+
+For a defensible figure handoff, capture **(1)** input byte identity and typed parse assertions, **(2)** chart spec, compiler/renderer and browser versions, **(3)** expected mark counts and missing-value behavior on a control case, and **(4)** separately checked artifact/readout evidence for the representation shipped. Three controls for a later run: nested array/object vs scalar string, absent/null vs numeric zero, and negative value vs baseline. Keep a control that genuinely should draw a mark; removing every mark would otherwise appear to pass a null-only negative check
+
+两条官方发布说明可支持上述证据设计，不能证明这些检查已执行，也不能证明 `sci-render-kit` 增加了功能、可访问性合规、或图里的科研论断获得验证。下一次若要升级结论，应在锁定工具版本及固定输入上实际保存断言输出和成图，再让另一验证者复跑
+
+### 7. Responsibility and status / 责任与状态
+
+See [contributor record](CONTRIBUTOR_STATEMENT.md) and [same-producer review](RESEARCH_REVIEW.md). No local render, browser run, cross-backend benchmark, accessibility assessment, site deployment, or Stage close was performed
+
+### Carry-forward from the 2024–2026 line / 跨年承接
+
+The [October 19 longitudinal snapshot](../longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-10-19.md) remains frozen. The [November retrospective](MONTH_2026_11_RECONSTRUCTION.md) extends the comparison to distribution contracts, visual interpretation and readable handoff. December adds two checkpoints before a visual artifact can support the same claim: structured input must reach the compiler without silent type conversion, and its mapping into visible geometry must preserve missingness. This is a comparison of evidence requirements over time, not a causal story about a single renderer or a performance trend
+
+11 月把分发、视觉语义和无障碍交付拆开了；12 月这两个例子把问题往前追了一层。同一份规范与画布尺寸都可能掩盖数值在读取时的变化；反过来，数据读对也不保证缺测值没有被画成柱子。下一次交接应同时给出输入快照、类型断言、图元或摘要预期、以及实际交付表示的独立检查

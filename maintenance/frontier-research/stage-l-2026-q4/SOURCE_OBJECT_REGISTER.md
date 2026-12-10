@@ -15,3 +15,14 @@ Different tags are different versioned events, not independent corroborations of
 
 ## Not selected / source-selection boundary
 - Every included month contains at least one source-backed selected event; completeness beyond these sources is not claimed.
+
+## December 10 source and object addendum / 12 月 10 日来源与对象登记
+
+The October register above retains its 2026-10-19 cutoff. This additive selection is effective only for [December supplement](STAGE_BRIEF.md), read 2026-12-10 Shanghai with cutoff `2026-12-10T05:49:20Z`
+
+| Object and event (UTC) | Source ID and canonical revision | Source family / role | Limit |
+|---|---|---|---|
+| O-LD01 · `vega/altair@v6.4.0` · `2026-12-07T13:55:40Z` | [S-LD01](https://github.com/vega/altair/releases/tag/v6.4.0) · tagged release; [S-LD01a](https://github.com/vega/altair/pull/4205/files) · merged PR #4205, `c6e5999c2ff5453ce89ae3a7d0eea790bfddf32f`, 2026-11-04 UTC | Vega/Altair; direct release description and implementation diff, same origin | Include stable release; related PR is context, not another release or an independent reproduction |
+| O-LD02 · `antvis/G2@v5.4.9` · `2026-12-01T13:29:46Z` | [S-LD02](https://github.com/antvis/G2/releases/tag/v5.4.9) · tagged release; [S-LD02a](https://github.com/antvis/G2/pull/7269/files) · merged PR #7269, `e58f72b19aa47834423d55cb16c8d9df634424ba`, 2026-01-30 UTC | AntV/G2; direct release description and implementation diff/fixture, same origin | Include stable release; earlier PR/checked-in SVG is source context, not a fresh execution |
+
+Publication dates determine December inclusion, while patch dates retain their historical identity. The two families are independent as source origins, not independent evidence of either implementation's downstream effectiveness. No event-wide completeness, absence of other work, or identity equivalence with a downstream wrapper is established
