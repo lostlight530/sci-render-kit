@@ -241,8 +241,8 @@ Stage L remains IN_PROGRESS/QUARTER_OPEN. No repair PR was created solely to inc
 - NUMERIC_GATE: original final-head additions must independently reach >=100 before merge; corrections never backfill another PR's count
 - SEMANTIC_QUALITY: five repository-specific month relations above carry source/execution/custody differences; this register does not claim one discovery per line
 - DEPENDENCY: original A1 actual head, merge, additions and retained blob are named above, rather than a guessed number or local-only candidate
-- DELIVERY: this original A2 PR/head/merge will be recorded only after actual acceptance, not predicted inside the report
-- MAIN_RETENTION: exact body comparison on fresh main remains a separate post-merge condition
+- DELIVERY: Original A2 [#339](https://github.com/lostlight530/sci-render-kit/pull/339) merged at 2026-12-11T01:49:21Z; final head `70ab80b3e882f7e8f78a43c77c8617afb87d0299`, merge `6928febcf7947ad8442fa0cb4771b6fbf0180d15`, 249 original additions (numeric gate met; not a scientific acceptance result)
+- MAIN_RETENTION: Before this follow-up, main at [`6928feb`](https://github.com/lostlight530/sci-render-kit/commit/6928febcf7947ad8442fa0cb4771b6fbf0180d15) retained the original A2 body byte-for-byte (Git blob `bc3d131ccb5a9bd4bffa78ba0eeec4811e3b3eff`). This receipt changes only the handoff, not the period, findings or original submission
 - EXECUTION_VALIDATION: reuse retained same-day actual local results only for their named inputs; no unexecuted external SDK, production effect or scientific test is labelled PASS
 - W50/December remain OPEN; D7/D10 keep original cut and delivery. D14/D30 are not due and are not created early
 - No historical body, archive, dependency, lock, workflow, permission, frontend, database or other contributor PR is changed by this report
