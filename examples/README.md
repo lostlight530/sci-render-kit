@@ -3,7 +3,7 @@
 These examples show current repository entry points
 They are not GitHub workflow instructions and do not imply scientific validation
 
-See [../DOCUMENT_STATUS.md](../DOCUMENT_STATUS.md) for current-versus-historical document authority
+See [Document Status](../docs/03-maintenance-and-audit/DOCUMENT_STATUS.md) for current-versus-historical document authority
 
 ## Baseline render
 
