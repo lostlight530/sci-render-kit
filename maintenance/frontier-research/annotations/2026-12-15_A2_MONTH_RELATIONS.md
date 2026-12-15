@@ -26,6 +26,14 @@ Current containers may mix old and new dated chunks; their current blob is not a
 No external actor independence, hidden scheduler completion or independent Human Review is inferred
 No new Special/Stage is claimed without its own trigger and execution evidence
 
+## 2026-12-15 maintenance readback: register delta
+
+At maintenance baseline `3da730ead187526926d81f9f5e6332e15bf9d294`, joined the numbered A1 and A2 entries on repository-relative path and re-read each linked Git object. A1: 63 paths; A2: 64 paths. Shared: 63, all equal by blob; removed: 0; changed shared blobs: 0. Of 1 A2-only paths, one is the accepted A1 review dependency (PR #350); 0 are December 15 production records admitted by the wider window.
+
+There is no additional December 15 production object in this A1 → A2 register difference. Only the accepted A1 dependency is added to the register. It is not a new render, visual acceptance, or independent confirmation of scientific semantics.
+
+This is a later structural readback of the two registers, not a replay of the original review. It does not change the original cutoff, scientific disposition, run status, or corpus denominator.
+
 ## Unified per-file source/evidence/relationship register
 ### 1. .github/pull_request_template.md
 - Fixed source: https://github.com/lostlight530/sci-render-kit/blob/b8d2f9197604f0497c939f298c91c5e3cad534de/.github/pull_request_template.md
