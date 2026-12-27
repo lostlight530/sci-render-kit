@@ -100,5 +100,89 @@ for (const [id, value] of Object.entries(expected)) {
         self.assertEqual(result.returncode, 0, result.stderr)
 
 
+    def test_latest_import_owns_display_state(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js not installed; UI state check optional")
+        harness = r"""
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const script = fs.readFileSync(process.argv[1], "utf8").split("<script>", 2)[1].split("</script>", 1)[0];
+const elements = new Map();
+function createElement() {
+  return {textContent: "", addEventListener() {}, click() {}, replaceChildren() {}, append() {},
+    classList: {add() {}, remove() {}}};
+}
+function element(id) {
+  if (!elements.has(id)) elements.set(id, createElement());
+  return elements.get(id);
+}
+const context = {document: {getElementById: element, createElement}};
+vm.createContext(context);
+vm.runInContext(script, context);
+const read = vm.runInContext("read", context);
+const receipt = JSON.stringify({profile: "sci-render-kit/tool-execution", status: "success", tool: "fixture"});
+function delayed(name) {
+  let resolve, reject;
+  const promise = new Promise((res, rej) => {resolve = res; reject = rej});
+  return {file: {name, size: 100, text: () => promise}, resolve, reject};
+}
+async function check() {
+  const failures = [];
+  const capture = (label, fn) => {try {fn()} catch (err) {failures.push(label + ": " + err.message)}};
+  // A slower earlier successful read must not replace a newer successful file.
+  let old = delayed("old.json");
+  let oldResult = read(old.file);
+  await read({name: "new.json", size: 100, text: async () => receipt});
+  assert.equal(element("source").textContent, "new.json");
+  old.resolve(receipt);
+  await oldResult;
+  capture("older success vs latest success", () => assert.equal(element("source").textContent, "new.json"));
+
+  // A stale successful read must not clear the latest invalid-JSON result.
+  old = delayed("older.json");
+  oldResult = read(old.file);
+  await read({name: "invalid.json", size: 100, text: async () => "{invalid"});
+  assert.equal(element("status").textContent, "读取失败");
+  old.resolve(receipt);
+  await oldResult;
+  capture("older success vs latest parse failure", () => {
+    assert.equal(element("status").textContent, "读取失败");
+    assert.equal(element("source").textContent, "尚未读取 JSON");
+  });
+
+  // A stale failed read must not erase the latest successful result.
+  old = delayed("rejected.json");
+  oldResult = read(old.file);
+  await read({name: "current.json", size: 100, text: async () => receipt});
+  old.reject(new Error("old read failed"));
+  await oldResult;
+  capture("older failure vs latest success", () => {
+    assert.equal(element("status").textContent, "success");
+    assert.equal(element("source").textContent, "current.json");
+  });
+
+  // Selecting an oversize file supersedes a still-pending earlier read.
+  old = delayed("pending.json");
+  oldResult = read(old.file);
+  await read({name: "large.json", size: 2 * 1024 * 1024 + 1, text: () => {throw Error("oversize file read")}});
+  assert.equal(element("steps").textContent, "文件超过 2 MB 上限");
+  old.resolve(receipt);
+  await oldResult;
+  capture("older success vs latest oversize rejection", () => {
+    assert.equal(element("status").textContent, "读取失败");
+    assert.equal(element("steps").textContent, "文件超过 2 MB 上限");
+  });
+  assert.deepEqual(failures, []);
+}
+check().catch(error => {console.error(error); process.exitCode = 1});
+"""
+        result = subprocess.run(
+            [node, "-e", harness, str(UI)], capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
