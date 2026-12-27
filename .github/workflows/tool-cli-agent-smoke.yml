@@ -5,6 +5,8 @@ on:
       - agent_tools.py
       - tool_cli.py
       - tests/test_tool_cli.py
+      - ui/tri_repo_console.html
+      - tests/test_tool_ui.py
       - agent_plan.py
       - tests/test_agent_plan.py
       - requirements-python313.txt
