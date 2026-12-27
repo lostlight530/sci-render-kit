@@ -127,6 +127,21 @@ class TestRepositoryContracts(unittest.TestCase):
         self.assertTrue(has_errors([{"severity": "warning"}, {"severity": "error"}]))
         self.assertFalse(has_errors([{"severity": "warning"}, {"severity": "info"}]))
 
+    def test_observable_recipe_redundant_encoding_preserves_string_contract(self):
+        from jsonschema import Draft7Validator
+
+        schema = yaml.safe_load((ROOT / "metadata/recipe.schema.yaml").read_text(encoding="utf-8"))
+        recipe = yaml.safe_load((ROOT / "examples/line_chart_observable.yaml").read_text(encoding="utf-8"))
+        rule = schema["properties"]["accessibility"]["properties"]["redundant_encoding"]
+        self.assertEqual(rule["default"], "off")
+        self.assertEqual(recipe["accessibility"]["redundant_encoding"], "off")
+        validator = Draft7Validator(schema)
+        self.assertTrue(validator.is_valid(recipe))
+        for value in ("off", "auto", "required", False, True):
+            with self.subTest(value=value):
+                recipe["accessibility"]["redundant_encoding"] = value
+                self.assertEqual(validator.is_valid(recipe), isinstance(value, str))
+
     def test_recipe_schema_carries_research_and_uncertainty_semantics(self):
         schema = yaml.safe_load((ROOT / "metadata/recipe.schema.yaml").read_text(encoding="utf-8"))
         props = schema["properties"]
