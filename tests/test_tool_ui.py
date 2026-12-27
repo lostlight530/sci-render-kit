@@ -46,6 +46,54 @@ class TestOfflineUI(unittest.TestCase):
         self.assertIn("step_results", content)
         self.assertIn("approval_required", content)
         self.assertIn("item.function?.name", content)
+        self.assertNotIn("<nav", content)
+        self.assertIn('<ul class="sections">', content)
+        self.assertIn('aria-label="控制台内容概览"', content)
+
+    def test_description_is_metadata_and_failed_adapter_has_unknown_execution_count(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js not installed; UI state check optional")
+        from agent_tools import PROFILE, TOOL_SPECS
+        import json
+
+        name = "figure_audit"
+        descriptor = {"profile": PROFILE, "tool": name, "status": "ok",
+                      "result": TOOL_SPECS[name], "error": None,
+                      "scientific_validity_claim": False, "remote_provider_called": False}
+        failure = {**descriptor, "status": "error", "result": None,
+                   "error": {"code": "UNKNOWN_TOOL"}}
+        harness = r"""
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const script = fs.readFileSync(process.argv[1], "utf8").split("<script>", 2)[1].split("</script>", 1)[0];
+const elements = new Map();
+function createElement() {
+  return {textContent: "", addEventListener() {}, click() {}, replaceChildren() {}, append() {},
+    classList: {add() {}, remove() {}}};
+}
+function element(id) {
+  if (!elements.has(id)) elements.set(id, createElement());
+  return elements.get(id);
+}
+const context = {document: {getElementById: element, createElement}};
+vm.createContext(context);
+vm.runInContext(script, context);
+const render = vm.runInContext("render", context);
+const [descriptor, failed] = JSON.parse(process.argv[2]);
+render(descriptor, "description.json");
+assert.equal(element("count").textContent, "0");
+assert.equal(element("status").textContent, "described");
+assert.deepEqual(JSON.parse(element("raw").textContent), descriptor);
+render(failed, "failure.json");
+assert.equal(element("count").textContent, "—");
+assert.equal(element("status").textContent, "error");
+assert.deepEqual(JSON.parse(element("raw").textContent), failed);
+"""
+        result = subprocess.run([node, "-e", harness, str(UI), json.dumps([descriptor, failure])],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_inline_javascript_parses_when_node_available(self):
         node = shutil.which("node")
