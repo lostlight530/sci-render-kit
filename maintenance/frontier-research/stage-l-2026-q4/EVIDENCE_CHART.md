@@ -27,3 +27,12 @@ The selected objects share a **provenance boundary** but not a common experiment
 | F-L4 · O-LD02 | S-LD02 lists null fix; S-LD02a includes mark mapping, grouped null/negative fixture and SVG snapshot | Geometry: distinguish missing, zero and genuinely negative inputs | Universal null handling, output equality, no downstream effect |
 
 The paths are complementary failure loci, not equivalent experiments: browser availability could improve while input fidelity remains unchanged, and correct structured types do not guarantee correct mark placement. Source IDs resolve in the [additive register](SOURCE_OBJECT_REGISTER.md); publisher fixture presence is not a new local result
+
+## December 27 comparison
+
+| Object | Compared boundary | Source-supported contrast and/or negative control | Validation |
+| --- | --- | --- | --- |
+| O-D27-01 | Date-axis duration, link label semantics and automatic positioning | Percent/sqrt excluded for date axes; fallback is not silent suppression; viewport/rank changes representation. | Source inspection only; no executed acceptance |
+| O-D27-02 | Versioned wrapper-to-renderer dependency | Fixed package configuration binds 4.4.0; does not establish actual loaded bundle or independent evidence. | Source inspection only; no executed acceptance |
+
+Cross-check [specific conditions and longitudinal interpretation](MONTH_2026_12_RECONSTRUCTION.md), [fixed source identities](SOURCE_OBJECT_REGISTER.md#december-27-successor-source-register). No aggregate research-quality score, quantitative performance claim or independent reproduction. Earlier rows are retained as originally scoped.
