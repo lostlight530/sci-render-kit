@@ -71,6 +71,10 @@ Project-owned identifiers remain unversioned. Real external/runtime versions rem
 
 The source figure-evidence file is locally byte-identified with SHA-256. Destination and purpose are caller-declared when supplied.
 
+The source sidecar is read once as bytes; UTF-8 decoding, JSON parsing and the SHA-256 digest all use that same captured sequence. If the path is replaced after capture, the handoff still identifies the bytes actually parsed, not the later contents at the locator. This is bounded input identity, not a filesystem lock, an independent reproduction, or proof of a production race.
+
+源 sidecar 只读取一次原始字节，UTF-8 解码、JSON 解析及 SHA-256 均基于同一份已捕获字节；若路径在采集后被替换，交付标识仍对应实际解析内容，而非定位路径的新内容；该机制仅约束输入身份，不等同于文件锁、独立复现或既往生产事故证明
+
 No relationship is inferred from filenames, image pixels, captions, legends or prose.
 
 The optional `claim_communication.bindings` collection must be an array of JSON objects when supplied. Malformed collections fail explicitly rather than silently dropping declared bindings or reporting a misleading zero binding count.

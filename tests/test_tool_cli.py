@@ -2,23 +2,59 @@
 """Contract tests for the opt-in, allowlisted local Tool/CLI/Agent surface."""
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from agent_tools import PROFILE, list_tool_names, tool_definitions, execute_tool_call
 from tool_cli import _html_report, _human
+from core.communication_transfer import build_communication_transfer
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestToolContract(unittest.TestCase):
+    def test_communication_transfer_binds_parsed_bytes_during_source_replacement(self):
+        original = json.dumps({
+            "profile": "sci-render-kit/figure-evidence", "figure_id": "original-身份",
+        }, ensure_ascii=False, indent=2).replace("\n", "\r\n").encode("utf-8")
+        replacement = json.dumps({
+            "profile": "sci-render-kit/figure-evidence", "figure_id": "replacement",
+        }).encode("utf-8")
+        expected_digest = "sha256:" + hashlib.sha256(original).hexdigest()
+        replacement_digest = "sha256:" + hashlib.sha256(replacement).hexdigest()
+        real_loads = json.loads
+        with tempfile.TemporaryDirectory() as td:
+            source = Path(td) / "source.json"
+            alternate = Path(td) / "replacement.json"
+            for replace_after_parse in (False, True):
+                with self.subTest(replace_after_parse=replace_after_parse):
+                    source.write_bytes(original)
+                    alternate.write_bytes(replacement)
+
+                    def load_then_replace(*args, **kwargs):
+                        parsed = real_loads(*args, **kwargs)
+                        if replace_after_parse:
+                            alternate.replace(source)
+                        return parsed
+
+                    # Inject the replacement after parsing without mocking file I/O.
+                    with patch("core.communication_transfer.json.loads", side_effect=load_then_replace):
+                        result = build_communication_transfer(source)
+                    record = result["source_figure_evidence"]
+                    self.assertEqual(record["figure_id"], "original-身份")
+                    self.assertEqual(record["file_sha256"], expected_digest)
+                    self.assertNotEqual(record["file_sha256"], replacement_digest)
+                    self.assertEqual(source.read_bytes(), replacement if replace_after_parse else original)
+
     def test_registry_declarations_are_allowlisted(self):
         declarations = tool_definitions()
         names = [item["function"]["name"] for item in declarations]
