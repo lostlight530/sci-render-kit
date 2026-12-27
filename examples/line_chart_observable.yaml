@@ -13,7 +13,7 @@ aesthetics:
 accessibility:
   require_alt_text: true
   alt_text: "Synthetic example, two increasing series across four samples."
-  redundant_encoding: off
+  redundant_encoding: "off"
 output:
   dir: output
   filename: line_chart_observable.html
