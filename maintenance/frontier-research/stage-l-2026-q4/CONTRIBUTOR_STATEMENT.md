@@ -10,3 +10,7 @@
 ## December 10 addition / 12 月 10 日增量
 
 The non-scheduled maintenance on 2026-12-10 Asia/Shanghai used an assistant and public GitHub source reads to select/extract two versioned records, compare evidence boundaries, and do same-producer document review. Publisher release, patch, fixture and snapshot authorship remains upstream. No independent scholarly reviewer, rerun, local render, or formal approval is asserted for [December supplement](STAGE_BRIEF.md)
+
+## December 27 successor contribution
+
+The owner-directed assistant performed source retrieval, version and constituent ancestry checks, analytic interpretation, source registration, counterexample analysis and documentary self-review; exact date December 27 Asia/Shanghai. Instruments were connected public GitHub release, tag, change and fixed-source reads. Upstream implementers remain the authors of their code, publisher notes and fixtures. Human authorization defines repository delivery; no independent scientific acceptance, paid service, remote execution or experimental replay is claimed. [December month-to-date record](MONTH_2026_12_RECONSTRUCTION.md) retains actual source cutoff and prior windows.
