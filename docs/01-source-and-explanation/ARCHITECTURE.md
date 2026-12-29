@@ -228,21 +228,13 @@ communication_audit
 
 Rendering/accessibility/publisher-target findings remain separate from claim/process/reference findings
 
-### Finding routing and the empty-input boundary
+### Supplied findings and summary status
 
-[`core/figure_evidence.py`](../../core/figure_evidence.py) builds its two summaries from the supplied finding dictionaries. Entries with exact profile `sci-render-kit/figure-claim-audit` go to the communication audit; other supplied finding dictionaries go to the runtime-quality summary. This split uses the recorded profile rather than warning/error severity, and the two summaries use distinct status vocabularies. [The claim-audit implementation](../../core/claim_binding_audit.py) also computes separate coverage directly from declared recipe metadata
+[`build_figure_evidence`](../../core/figure_evidence.py) filters supplied dictionaries by exact profile `sci-render-kit/figure-claim-audit`; that subset is passed to `summarize_claim_audit`, others to `summarize_findings`. The first summarizes `failed`, `observations`, or `clean` according to error/warning/info counts; the second uses `failed`, `passed_with_warnings`, or `passed`. An empty supplied list yields `clean` and `passed` with zero counts respectively; the builder's function signature has no check-execution/completeness receipt argument
 
-| Supplied finding set | Runtime-quality summary | Communication-audit summary |
-| --- | --- | --- |
-| Empty list | passed, 0 error/warning/info | clean, 0 error/warning/info |
-| Claim-audit error plus runtime warning and informational finding | passed_with_warnings, 1 warning / 1 info | failed, 1 error |
-| Valid declared recipe fields without external evidence | Runtime summary based on supplied findings | Coverage counts declarations, not independently validated entailment |
+[`claim_communication_coverage`](../../core/claim_binding_audit.py) separately summarizes declared recipe bindings and evidence context. The builder requires an existing output file, records artifact digests and assigns R1 replay-addressable context; none of those operations reruns the renderer or independently verifies that every applicable check executed
 
-The builder requires a local output path recognized as a file, hashes evidence artifacts and records an R1 replay-addressable context. It does not itself rerun every check, renderer or scientific procedure simply because a summary says `passed` or `clean`. A reviewer needs the actual producer's invocation, exact backend/recipe/profile identity, applicable check execution records, findings and artifact receipt. An empty supplied findings list can produce both clean summaries without independent confirmation that all relevant checks were executed
-
-**Controlled check, 2026-12-30:** eight assertions ran on pinned `figure_evidence.py` and `claim_binding_audit.py` under CPython 3.12.16 with synthetic finding dictionaries and mocked file-byte reads. They confirmed the empty-input states, separate profile routing/counts, different statuses on the mixed fixture and false scientific-validity/publisher-acceptance claims. No actual image was rendered and no backend, statistical or publisher validation performed
-
-**中文｜技术边界**：图像证据构建器根据实际 findings 的 profile 将两类检查结果分别归档，不按错误严重性替代分类；空输入也可能产生 passed、clean 两种状态，因此审阅时应独立核对上游实际执行的检查、适用性、配方、后端、图像与回执；传播覆盖率来自声明字段，与运行质量统计分别保留，不能由空结果直接认定全部检查执行，更不能推出科学有效性或出版接纳
+构建器依据 findings 字典的精确 profile 分流，不依严重性分流；两类汇总的状态枚举及计数分别解释，空输入会得到 clean 和 passed，不等于全部检查已经执行；配方中的声明式覆盖、输出文件摘要与 R1 可寻址上下文都不是科学正确性或独立复现证明
 
 ## Backend layer
 
