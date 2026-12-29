@@ -4,7 +4,7 @@
 
 - **Repository:** `lostlight530/sci-render-kit`
 - **Specification version:** `2026-09-19-first-batch`
-- **Synthesis ID/title:** 2024→2026 YTD successor / communication-object evidence trajectory
+- **Synthesis ID/title:** 2024→2026 YTD successor / communication-object evidence comparison
 - **Stages/time span:** A–D (2024), E–H (2025), I–K and partial L (2026); 2026 selected December window ends `2026-12-27T03:01:25.529Z`
 - **Research performed:** 2026-12-30 Asia/Shanghai, pinned main `628994f36f6b5d1e2f553003a0451e74997063b6`
 - **Stage/source cutoff:** preserve each historical annual/stage source cutoff; Chapter L October original Oct19, November Dec7 retrospective revised Dec10, December MTD through Dec27 above. This is a later reading, not new complete event coverage
@@ -29,7 +29,7 @@ The [Oct19 cross-year bridge](LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-10-19
 
 ## 3. Cross-Stage method
 
-Compare native annual syntheses and Stage owner records on identity, representation, evidence class and recipient-context dimensions. The existing November longitudinal section anchors Chart4Blind v1 and Altair 6.0.0; retain those historical source links as context. Re-read eight exact known Q4 official release descriptions and the official November W3C charter on Dec30; this confirms route/current record readability without adding new observation events. No search-based census or repeated independent measurements across years.
+Compare native annual syntheses and Stage owner records on identity, representation, evidence class and recipient-context dimensions. The existing November longitudinal section anchors Chart4Blind v1 and Altair 6.0.0; retain those historical source links as context. Re-read six registered Q4 release descriptions and two November contextual release descriptions and the official November W3C charter on Dec30; this confirms route/current record readability without adding new observation events. No search-based census or repeated independent measurements across years.
 
 ## 4. Stable comparison dimensions
 
@@ -45,7 +45,7 @@ Compare native annual syntheses and Stage owner records on identity, representat
 
 2024's A–D sequence frames representation as more than pixels: alternate modalities, configuration, user and temporal/display context support independent questions. 2025's E–H synthesis exposes constraints in the software stack: typed-array serialization, wrapper/grammar dependency, delivery/CDN identity, browser/ABI runtime and generated specs. 2026's retained I–K examples add concrete version-bounded interaction, font/axis, backend and export questions. The L continuation asks where a figure can fail even when upstream bytes are unchanged or accessible: October resize/alignment, November package resolution and hover/accessibility, December typed inputs, missing marks, date-duration units, label placement and renderer bundle lineage.
 
-These are changes in the selected research object's evidence requirements. They are not evidence that the whole field progressed through four uniform phases.
+These are comparisons among selected research objects and their evidence requirements. They are not evidence that the whole field progressed through four uniform phases.
 
 ## 6. Persistent structures
 
@@ -122,7 +122,7 @@ Preserve source owners' individual review dispositions. This new cross-year view
 
 ## 18. Longitudinal conclusion
 
-The defensible cross-year connection is an increasingly explicit **question of recoverable intended meaning**. The 2024 alternative-representation evidence asks what readers can obtain; the 2025 software-stack evidence asks which mechanism interpreted the spec; the 2026 versioned selected-source evidence asks which distinct input/mark/layout/recipient gate could fail. These questions complement each other; none can guarantee scientific interpretation or transfer an external authority. The final 2026 quarter and calendar year are not closed, and the earlier annual works retain their original temporal and methodological identity.
+The selected records address distinct questions of **recoverable intended meaning**; no increase in actual recipient understanding was measured. The 2024 alternative-representation evidence asks what readers can obtain; the 2025 software-stack evidence asks which mechanism interpreted the spec; the 2026 versioned selected-source evidence asks which distinct input/mark/layout/recipient gate could fail. These questions complement each other; none can guarantee scientific interpretation or transfer an external authority. The final 2026 quarter and calendar year are not closed, and the earlier annual works retain their original temporal and methodological identity.
 
 跨年承接保留三个独立条件：接收方能获取什么研究信息，哪个实际软件与环境解释了图规，以及输入、图元、呈现和辅助表示的哪个具体环节发生变化；这些是可复核的证据问题而非同一受控实验，外部版本声明的可见性不能证明本仓执行、真实接收者体验或科学论断成立
 
