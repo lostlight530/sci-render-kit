@@ -12,7 +12,7 @@
 - **Research performed/reconstructed on:** `2026-12-30` Asia/Shanghai (documentary reread)
 - **Source cutoff:** retained observation cutoff as above; present direct reread on Dec30 does not extend selected-event coverage
 - **Coverage achieved:** `SOURCE_BOUNDED`; actual Stage scope pinned to main `628994f36f6b5d1e2f553003a0451e74997063b6`
-- **Status:** `COMPLETE` as a scoped documentary Part; Stage L remains `IN_PROGRESS / QUARTER_OPEN`; not a quarter synthesis or closure
+- **Status:** `IN_PROGRESS / DOCUMENTARY_PREPARATION` as a proposed Part; Stage L remains `IN_PROGRESS / QUARTER_OPEN`; not a quarter synthesis or closure
 
 ## 1. Research question and rationale
 
@@ -47,10 +47,10 @@ Actual recipient-renderer environment, independent reproduction, valid scientifi
 | ID | Surface | Exact query/navigation | Executed at | Filters/limits | Coverage limitation |
 |---|---|---|---|---|---|
 | Q-L3-1 | Repository fixed tree | `/git/trees/<main-tree>?recursive=1` followed by pinned Stage L brief, Parts, Oct/Nov/Dec monthly owners, register, chart and review | Dec30 Shanghai | Tree not truncated; fixed main above | Documentary source hierarchy, not runtime |
-| Q-L3-2 | Eight known upstream release objects | GitHub REST `/repos/{owner}/{repo}/releases/tags/{tag}`, exact rows in section 6 | Dec30 Shanghai | Known-source reread only, 8/8 resolved and marked stable | Not a release-list resurvey; no date-window expansion |
+| Q-L3-2 | Six registered Stage objects and two November contextual release objects | GitHub REST `/repos/{owner}/{repo}/releases/tags/{tag}`, exact rows in section 6 | Dec30 Shanghai | Known-source reread only, 8/8 resolved and marked stable | Not a release-list resurvey; no date-window expansion |
 | Q-L3-3 | W3C documentary context | [SVG Working Group charter](https://www.w3.org/2026/11/svgwg-charter.html), official page text and deliverables | Dec30 Shanghai | Existing November citation | Charter and draft status, not formal certification |
 
-The December 27 predecessor independently read selected source diffs and tag ancestry as documented in the register. This Part relies on those documentary receipts and does not represent their execution as its own.
+The December 27 documentary predecessor read selected source diffs and tag ancestry as documented in the register. This Part relies on those documentary receipts and does not represent their execution as its own.
 
 ## 5. Research-object and source selection
 
@@ -102,7 +102,7 @@ The December brief ties Altair v6.4.0 to structured JSON handling and G2 v5.4.9 
 
 ### O3 — An encoded relation and what the recipient reads are different outcomes
 
-December's Plotly.js v4.4.0 publication supports date error bars, persistent Sankey labels and automated label placement. Prior retained source analysis differentiates duration from absolute time, empty-template fallback from suppression and label geometry from source relation. Plotly.py v7.3.0 declares the JS transition to 4.4.0. One dependency relation is not two independent rendering confirmations.
+December's Plotly.js v4.4.0 publication supports date-axis error bars, labels on Sankey links and auto-placement for supported trace labels. Prior retained source analysis differentiates duration from absolute time, empty-template fallback from suppression and label geometry from source relation. Plotly.py v7.3.0 declares the JS transition to 4.4.0. One dependency relation is not two independent rendering confirmations.
 
 ### O4 — Visual presence and accessible comparison are different outcomes
 
@@ -118,7 +118,7 @@ No scoped common dataset, pinned local browser execution, rendered image compari
 
 ## 11. Critical appraisal
 
-Descriptive authority appraisal: distinguish exact publisher release metadata, retained project-source context and standards governance. Strength: eight exact stable release records and dated documentary claims could be recovered. Limitation: same-origin descriptions do not certify behavior, and prior Plotly.py constituent coverage was first 100/179 files. Consequence: retain separate local questions and exclude correctness score, adoption and statistical generalization.
+Descriptive authority appraisal: distinguish exact publisher release metadata, retained project-source context and standards governance. Strength: six registered Stage release records plus two contextual stable release records and dated documentary claims could be recovered. Limitation: same-origin descriptions do not certify behavior, and prior Plotly.py constituent coverage was first 100/179 files. Consequence: retain separate local questions and exclude correctness score, adoption and statistical generalization.
 
 ## 12. Analysis
 
