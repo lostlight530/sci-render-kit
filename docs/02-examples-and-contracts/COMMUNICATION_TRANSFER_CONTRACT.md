@@ -258,21 +258,10 @@ A valid transfer copies claim references/bindings and structured upstream, uncer
 
 **Counterexample:** a source sidecar declares `uncertainty.kind` and supplies reproducibility metadata, but contains no raw measurement validation or independent reproduction. The transfer may truthfully report both fields as present. It must not inherit statistical validity, R3 reproduction, accessibility conformance, peer review or publisher acceptance.
 
-## Presence predicates and communication coverage / 字段存在与传播覆盖判定
+## Transfer coverage predicates / 传播覆盖判定
 
-The fields in `transfer_coverage` use different predicates. In [`core/communication_transfer.py`](../../core/communication_transfer.py), `_coverage` tests `communication_audit_present` and `runtime_validation_present` with `isinstance(value, dict)`, so explicitly supplied empty objects count as present. Reproducibility context must instead be nonempty. The transfer copies absent/null contexts to empty objects, so preserve the source digest and coverage flags; copied objects alone cannot distinguish all source-presence states
+[`core/communication_transfer.py`](../../core/communication_transfer.py) validates supplied context object types before computing coverage. In `_coverage`, the two presence fields `communication_audit_present` and `runtime_validation_present` test whether the source value is a dictionary, whereas `reproducibility_context_present` requires a nonempty dictionary. Omitted/null context is accepted and copied to an empty dictionary; preserve the source presence flags alongside the copied contexts
 
-| Source declaration | Calculated coverage | Does not establish |
-| --- | --- | --- |
-| `communication_audit: {}`, `runtime_validation: {}` | Both presence flags true | Any audit finding or passing runtime check |
-| Omitted or null audit/validation fields | Presence false; copied context empty | Whether corresponding evidence exists elsewhere |
-| `reproducibility: {}` | Reproducibility-context flag false | Failed rerun |
-| `reproducibility: {"level":"R0"}` | Reproducibility-context flag true | R1/R3 or independent reproduction |
-| `process_disclosure: {"human_review":"not_reviewed"}` | Human-review declaration counted | Human review or peer review performed |
-| `claim_refs: ["A"," A ","B"]`, `bindings: [{},{}]` | Two unique trimmed refs, two binding objects | Binding completeness or entailment |
+`claim_ref_count` counts trimmed unique references, and `binding_count` counts supplied binding objects. Upstream context fields are selected by truthiness; disclosure fields are included if their value is not null, empty string, empty list or `not_declared`. Thus a declared `not_reviewed` value is present, not evidence that human review occurred. These predicates are deliberately distinct; `aggregate_score` remains null
 
-The units differ: claim refs use normalized unique strings, binding count uses object multiplicity, upstream-context fields select truthy named values, and disclosure fields count particular declarations including explicit negative ones. No uniform denominator exists; the aggregate score remains null. Empty object shape acceptance at the transfer boundary is not evidence that an earlier producer established an adequate figure claim
-
-**Controlled boundary check — 2026-12-30:** executed the pinned source in CPython 3.12.16 with deterministic local-read mock JSON. Eight assertions confirmed empty/missing audit and validation distinction, empty/nonempty reproducibility flags, explicit negative disclosure, unique refs versus binding objects, and false inherited reproduction. No render, backend/publisher test, WCAG certification or independent reproduction was executed
-
-**中文｜技术解释**：覆盖字段采用不同存在性谓词，空 audit 对象可产生存在标记，但空 reproducibility 对象不产生有效上下文标记；复制后的空对象也可能来自缺失或 null，不能单凭它还原源状态；显式声明未人工审阅仍属于披露存在，记录引用数量与绑定对象数量分别计算，不代表科学论证获验证；下游应同时保留源 sidecar 摘要与各维度结果，不将字段存在、运行成功、审阅和复现换算成一个质量指标
+传播覆盖按字段实际谓词分别计算；审计与运行验证字段只检查源值是否为字典，复现上下文要求非空；引用按去重字符串计数，绑定按对象计数，披露允许明确声明未审阅并保留声明状态；复制后空字典可能来自缺失或 null，需结合源存在标记解释；这些是结构与声明维度，不表示科学有效性、人工审阅、独立复现或期刊接纳
