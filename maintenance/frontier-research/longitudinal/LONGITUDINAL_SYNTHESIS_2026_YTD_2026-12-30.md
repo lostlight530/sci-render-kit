@@ -29,7 +29,7 @@ The 3 + 5 + 4 objects are the three mature Stage records' selected release count
 
 ## 3. Cross-Stage method
 
-Thematic chronological comparison of pinned native owner texts using the same analytic dimensions (object identity, runtime path, representation, source authority, temporal scope, validation state). Read the I–K syntheses and the L brief, original Parts, month records, source register, chart and review. Re-read the eight already-selected Q4 publisher release records via exact GitHub tag endpoints and the W3C charter on Dec30; this confirms the named source route and publication identity, not old observation states or new release coverage. No pending Stage synthesis or other draft is an input; no source selection outside those records was admitted.
+Thematic chronological comparison of pinned native owner texts using the same analytic dimensions (object identity, runtime path, representation, source authority, temporal scope, validation state). Read the I–K syntheses and the L brief, original Parts, month records, source register, chart and review. Re-read the six registered Q4 publisher release records and two November contextual releases via exact GitHub tag endpoints and the W3C charter on Dec30; this confirms the named source route and publication identity, not old observation states or new release coverage. No pending Stage synthesis or other draft is an input; no source selection outside those records was admitted.
 
 ## 4. Stable comparison dimensions
 
@@ -123,7 +123,7 @@ I–K use their retained same-producer review. L has partial documentary review 
 
 ## 18. Longitudinal conclusion
 
-The strongest defensible 2026 YTD interpretation is a refinement of **where to test a figure**: resolve actual software/distribution identity; separately inspect input types, units and recipe; evaluate visible/interactive mark relationships under actual renderer and context; evaluate the intended recipient representation and distinct scientific proposition. A file may be byte-identifiable yet logically misleading. The eight retained Q4 release descriptions and earlier Stage evidence support these separated questions, not a universal improvement conclusion.
+The strongest defensible 2026 YTD interpretation is a refinement of **where to test a figure**: resolve actual software/distribution identity; separately inspect input types, units and recipe; evaluate visible/interactive mark relationships under actual renderer and context; evaluate the intended recipient representation and distinct scientific proposition. A file may be byte-identifiable yet logically misleading. The six registered Q4 release descriptions and two November contextual descriptions and earlier Stage evidence support these separated questions, not a universal improvement conclusion.
 
 以独立证据状态理解科学图形，而非仅以图形生成成功定义研究有效性；2026 年既有 I–K 是有限源研究文档完成，L 只拥有开放中的阶段证据，十月旧截面、十一月回顾和十二月迄今记录各有截止；下一步需要分别核验载入、类型、单位、图元、交互和可达表示的真实结果，不把来源绑定、出版格式或字节摘要解释为科学论断已验证
 
