@@ -117,6 +117,10 @@ The hierarchy is category-aware Research Parts within a three-month Stage, fed b
 - Preserve Stage H December's bounded `NO_SELECTED_OBJECT`; do not infer absent scientific activity globally.
 - The distinct A2-owned `LONGITUDINAL_INDEX.md` is not rewritten by these secondary interpretations. 2026 Stage I remains `NOT_EVIDENCED` until native research artifacts support it.
 
+## December 30 cross-year as-of comparison / 跨年迄今研究
+
+[2024–2026 YTD independent successor](longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-12-30.md) compares earlier annual owners with I–K and partial L; preserves the Oct19 cross-year cutoff, excludes pending drafts, and makes no 2026 annual, quarter or final handoff judgment.
+
 ## Native 2026 research continuation (dated 2026-10-19)
 
 Subject-specific Research Parts **within** each quarter remain distinct from monthly chronology and the annual/cross-year synthesis layers. Stage I/J/K are retrospective, `SOURCE_BOUNDED` native documentary research, not independent experiments; Stage L remains open for 2026-Q4. October 19 is the source cutoff of the original Stage Brief, not the end of the stage; the separately dated November reconstruction below is retrospective, not an extension of that original observation or a quarter close.
