@@ -226,6 +226,11 @@ It also preserves artifact identities, recipe/profile/backend context, upstream 
 
 Scientific/statistical/causal/authorship/peer-review/publisher-acceptance claims remain false
 
+`build_figure_evidence` records `reproducibility.level = R1`; its semantics are replay-addressable render inputs and artifact identities, while R3 requires a separate rerun and declared comparison criterion. The existing `test_figure_handoff_retains_declared_upstream_evidence_and_claims` supplies fixture bytes directly, checks upstream file digests, the R1 level and the transfer non-inheritance flags. It does not invoke a renderer or establish R3
+
+本地证据记录固定为 R1，用于标明输入与产物可定位复查；现有跨仓测试保留上游摘要、声明与不继承标记，测试所用图件是固定字节而非真实新渲染
+
+
 ## Communication transfer
 
 `core/communication_transfer.py` can produce a bounded downstream view over an existing `sci-render-kit/figure-evidence` sidecar
