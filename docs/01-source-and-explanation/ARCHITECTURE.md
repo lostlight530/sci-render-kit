@@ -228,6 +228,14 @@ communication_audit
 
 Rendering/accessibility/publisher-target findings remain separate from claim/process/reference findings
 
+### Supplied findings and summary status
+
+[`build_figure_evidence`](../../core/figure_evidence.py) filters supplied dictionaries by exact profile `sci-render-kit/figure-claim-audit`; that subset is passed to `summarize_claim_audit`, others to `summarize_findings`. The first summarizes `failed`, `observations`, or `clean` according to error/warning/info counts; the second uses `failed`, `passed_with_warnings`, or `passed`. An empty supplied list yields `clean` and `passed` with zero counts respectively; the builder's function signature has no check-execution/completeness receipt argument
+
+[`claim_communication_coverage`](../../core/claim_binding_audit.py) separately summarizes declared recipe bindings and evidence context. The builder requires an existing output file, records artifact digests and assigns R1 replay-addressable context; none of those operations reruns the renderer or independently verifies that every applicable check executed
+
+构建器依据 findings 字典的精确 profile 分流，不依严重性分流；两类汇总的状态枚举及计数分别解释，空输入会得到 clean 和 passed，不等于全部检查已经执行；配方中的声明式覆盖、输出文件摘要与 R1 可寻址上下文都不是科学正确性或独立复现证明
+
 ## Backend layer
 
 ### Matplotlib
