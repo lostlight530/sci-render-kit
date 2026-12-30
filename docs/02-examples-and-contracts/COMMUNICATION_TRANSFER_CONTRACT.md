@@ -257,3 +257,11 @@ This is structural input validation only. It does not validate the scientific me
 A valid transfer copies claim references/bindings and structured upstream, uncertainty, disclosure, audit and validation fields. `source_figure_evidence.file_sha256` hashes the local figure-evidence sidecar bytes; it is not a signature of the original data, source proposition, publisher or human reviewer. `destination` and `purpose` are caller-supplied, not evidence that a downstream organization accepted the object.
 
 **Counterexample:** a source sidecar declares `uncertainty.kind` and supplies reproducibility metadata, but contains no raw measurement validation or independent reproduction. The transfer may truthfully report both fields as present. It must not inherit statistical validity, R3 reproduction, accessibility conformance, peer review or publisher acceptance.
+
+## Transfer coverage predicates / 传播覆盖判定
+
+[`core/communication_transfer.py`](../../core/communication_transfer.py) validates supplied context object types before computing coverage. In `_coverage`, the two presence fields `communication_audit_present` and `runtime_validation_present` test whether the source value is a dictionary, whereas `reproducibility_context_present` requires a nonempty dictionary. Omitted/null context is accepted and copied to an empty dictionary; preserve the source presence flags alongside the copied contexts
+
+`claim_ref_count` counts trimmed unique references, and `binding_count` counts supplied binding objects. Upstream context fields are selected by truthiness; disclosure fields are included if their value is not null, empty string, empty list or `not_declared`. Thus a declared `not_reviewed` value is present, not evidence that human review occurred. These predicates are deliberately distinct; `aggregate_score` remains null
+
+传播覆盖按字段实际谓词分别计算；审计与运行验证字段只检查源值是否为字典，复现上下文要求非空；引用按去重字符串计数，绑定按对象计数，披露允许明确声明未审阅并保留声明状态；复制后空字典可能来自缺失或 null，需结合源存在标记解释；这些是结构与声明维度，不表示科学有效性、人工审阅、独立复现或期刊接纳
