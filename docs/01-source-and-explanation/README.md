@@ -10,10 +10,10 @@
 
 | English original section / 英文原章 | 中文对应定位 / Chinese section meaning |
 | --- | --- |
-| Implementation map | 该图像合同的局部机制与证据限制 |
-| Architecture and explanation | 该图像合同的局部机制与证据限制 |
-| Scientific-communication boundaries | 该图像合同的局部机制与证据限制 |
-| Cross-layer reading | 该图像合同的局部机制与证据限制 |
+| Implementation map | 原生实现入口图 |
+| Architecture and explanation | 架构与实现说明 |
+| Scientific-communication boundaries | 科学传播边界 |
+| Cross-layer reading | 跨层阅读路径 |
 
 **限界 / Limits:** 原有配置、图形行为与未知执行状态保持不变，本节不新增科学审定、出版接纳、WCAG 认证或真实浏览器通过声明 / Original behaviors and unknown states are unchanged, no scientific or publisher certification is implied
 

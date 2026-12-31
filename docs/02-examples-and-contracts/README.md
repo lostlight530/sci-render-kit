@@ -10,14 +10,14 @@
 
 | English original section / 英文原章 | 中文对应定位 / Chinese section meaning |
 | --- | --- |
-| Machine and configuration surfaces | 该图像合同的局部机制与证据限制 |
-| Active contracts | 该图像合同的局部机制与证据限制 |
-| Publisher, accessibility, uncertainty, and backend boundaries | 该图像合同的局部机制与证据限制 |
-| Cross-repository role | 该图像合同的局部机制与证据限制 |
-| Operator and contributor surfaces | 该图像合同的局部机制与证据限制 |
-| Scholarly metadata | 该图像合同的局部机制与证据限制 |
-| Reading path | 该图像合同的局部机制与证据限制 |
-| Tool CLI / Offline Evidence Console | 该图像合同的局部机制与证据限制 |
+| Machine and configuration surfaces | 机器可读契约及配置入口 |
+| Active contracts | 现行契约 |
+| Publisher, accessibility, uncertainty, and backend boundaries | 出版商、无障碍、不确定性及后端边界 |
+| Cross-repository role | 跨仓角色与职责 |
+| Operator and contributor surfaces | 操作与贡献入口 |
+| Scholarly metadata | 科研引文及元数据 |
+| Reading path | 阅读路径 |
+| Tool CLI / Offline Evidence Console | 工具命令行与离线证据台 |
 
 **限界 / Limits:** 原有配置、图形行为与未知执行状态保持不变，本节不新增科学审定、出版接纳、WCAG 认证或真实浏览器通过声明 / Original behaviors and unknown states are unchanged, no scientific or publisher certification is implied
 
@@ -121,7 +121,7 @@ Current producer/consumer fixture scope, Python environment pins, CodeMeta 4 mig
 - root `RELEASE_POLICY.md`
 - root `LICENSE`
 
-The repository DOI identifies an archived software publication. It is not evidence that any produced figure is scientifically valid, accepted by a publisher, WCAG conformant, or independently reproduced.
+The concept DOI identifies the software family; version DOIs identify archived software snapshots. See [Release and Archival Policy](../../RELEASE_POLICY.md). It is not evidence that any produced figure is scientifically valid, accepted by a publisher, WCAG conformant, or independently reproduced.
 
 ## Reading path
 

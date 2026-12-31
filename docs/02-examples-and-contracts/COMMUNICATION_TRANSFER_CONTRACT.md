@@ -22,18 +22,18 @@
 | English original section / 英文原章 | 中文对应定位 / Chinese section meaning |
 | --- | --- |
 | Purpose | 目标 |
-| Stable profile | 该图像合同的局部机制与证据限制 |
+| Stable profile | 稳定记录类型标识 |
 | Source semantics | 来源语义 |
-| Reproducibility-context preservation | 该图像合同的局部机制与证据限制 |
+| Reproducibility-context preservation | 可复现上下文保留 |
 | Transfer constraints | 传递条件 |
-| Transfer coverage | 该图像合同的局部机制与证据限制 |
-| Assertion basis | 该图像合同的局部机制与证据限制 |
-| CLI | 该图像合同的局部机制与证据限制 |
-| Relationship to figure evidence | 该图像合同的局部机制与证据限制 |
-| Machine-readable contract | 该图像合同的局部机制与证据限制 |
-| Cross-repository context | 该图像合同的局部机制与证据限制 |
-| Current maintenance authority | 该图像合同的局部机制与证据限制 |
-| Global calibration | 该图像合同的局部机制与证据限制 |
+| Transfer coverage | 传递覆盖 |
+| Assertion basis | 断言依据 |
+| CLI | 命令行接口 |
+| Relationship to figure evidence | 与图件证据的关系 |
+| Machine-readable contract | 机器可读契约 |
+| Cross-repository context | 跨仓上下文 |
+| Current maintenance authority | 当前维护权威 |
+| Global calibration | 全局标准与研究校准 |
 
 **限界 / Limits:** 原有配置、图形行为与未知执行状态保持不变，本节不新增科学审定、出版接纳、WCAG 认证或真实浏览器通过声明 / Original behaviors and unknown states are unchanged, no scientific or publisher certification is implied
 

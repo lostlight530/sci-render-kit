@@ -10,10 +10,10 @@
 
 | English original section / 英文原章 | 中文对应定位 / Chinese section meaning |
 | --- | --- |
-| Central research problem | 该图像合同的局部机制与证据限制 |
-| Code-grounded negative cases | 该图像合同的局部机制与证据限制 |
-| Evidence obligations for an actual figure study | 该图像合同的局部机制与证据限制 |
-| Existing test scope versus unexecuted negative cases | 该图像合同的局部机制与证据限制 |
+| Central research problem | 核心研究问题 |
+| Code-grounded negative cases | 源码支撑的负例 |
+| Evidence obligations for an actual figure study | 实际图件研究的证据要求 |
+| Existing test scope versus unexecuted negative cases | 现有测试范围与未执行负例的区别 |
 
 **限界 / Limits:** 原有配置、图形行为与未知执行状态保持不变，本节不新增科学审定、出版接纳、WCAG 认证或真实浏览器通过声明 / Original behaviors and unknown states are unchanged, no scientific or publisher certification is implied
 

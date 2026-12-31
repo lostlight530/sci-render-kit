@@ -23,17 +23,17 @@
 | --- | --- |
 | Thesis | 中心命题 |
 | Canonical path | 规范输入到输出路径 |
-| Stable project identifiers | 该图像合同的局部机制与证据限制 |
-| Recipe layer | 该图像合同的局部机制与证据限制 |
+| Stable project identifiers | 稳定项目标识 |
+| Recipe layer | 图规层 |
 | Runtime-quality plane | 运行质量层 |
 | Accessibility semantics | 可访问性语义 |
-| Claim communication layer | 该图像合同的局部机制与证据限制 |
-| Assertion-basis layer | 该图像合同的局部机制与证据限制 |
-| Figure Claim Audit | 该图像合同的局部机制与证据限制 |
-| Communication-coverage layer | 该图像合同的局部机制与证据限制 |
-| Two evidence planes | 该图像合同的局部机制与证据限制 |
-| Backend layer | 该图像合同的局部机制与证据限制 |
-| Figure Evidence layer | 该图像合同的局部机制与证据限制 |
+| Claim communication layer | 主张传播层 |
+| Assertion-basis layer | 断言依据层 |
+| Figure Claim Audit | 图件主张审计 |
+| Communication-coverage layer | 传播覆盖层 |
+| Two evidence planes | 两个独立证据平面 |
+| Backend layer | 渲染后端层 |
+| Figure Evidence layer | 图件证据层 |
 
 **限界 / Limits:** 原有配置、图形行为与未知执行状态保持不变，本节不新增科学审定、出版接纳、WCAG 认证或真实浏览器通过声明 / Original behaviors and unknown states are unchanged, no scientific or publisher certification is implied
 

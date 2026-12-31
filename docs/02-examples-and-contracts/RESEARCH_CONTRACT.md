@@ -21,19 +21,19 @@
 
 | English original section / 英文原章 | 中文对应定位 / Chinese section meaning |
 | --- | --- |
-| Canonical flow | 该图像合同的局部机制与证据限制 |
-| Stable project identifiers | 该图像合同的局部机制与证据限制 |
-| Document-authority contract | 该图像合同的局部机制与证据限制 |
-| Scientific-integrity boundary | 该图像合同的局部机制与证据限制 |
-| Runtime validation semantics | 该图像合同的局部机制与证据限制 |
-| Claim-to-visual communication | 该图像合同的局部机制与证据限制 |
-| Assertion-basis contract | 该图像合同的局部机制与证据限制 |
-| Communication-coverage contract | 该图像合同的局部机制与证据限制 |
-| Communication-transfer contract | 该图像合同的局部机制与证据限制 |
-| Process disclosure | 该图像合同的局部机制与证据限制 |
-| Uncertainty semantics | 该图像合同的局部机制与证据限制 |
-| Artifact identity and evidence | 该图像合同的局部机制与证据限制 |
-| Reproducibility levels | 该图像合同的局部机制与证据限制 |
+| Canonical flow | 规范执行流程 |
+| Stable project identifiers | 稳定项目标识 |
+| Document-authority contract | 文档权威与适用顺序 |
+| Scientific-integrity boundary | 科学完整性边界 |
+| Runtime validation semantics | 运行时验证语义 |
+| Claim-to-visual communication | 主张到图形的传播关系 |
+| Assertion-basis contract | 断言依据契约 |
+| Communication-coverage contract | 传播覆盖契约 |
+| Communication-transfer contract | 传播传递契约 |
+| Process disclosure | 过程披露 |
+| Uncertainty semantics | 不确定性语义 |
+| Artifact identity and evidence | 产物身份及证据 |
+| Reproducibility levels | 可复现性等级 |
 
 **限界 / Limits:** 原有配置、图形行为与未知执行状态保持不变，本节不新增科学审定、出版接纳、WCAG 认证或真实浏览器通过声明 / Original behaviors and unknown states are unchanged, no scientific or publisher certification is implied
 

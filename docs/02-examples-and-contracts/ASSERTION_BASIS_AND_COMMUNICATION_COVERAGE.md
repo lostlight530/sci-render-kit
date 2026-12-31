@@ -22,16 +22,16 @@
 | English original section / 英文原章 | 中文对应定位 / Chinese section meaning |
 | --- | --- |
 | Purpose | 目标 |
-| Assertion bases | 该图像合同的局部机制与证据限制 |
-| No automatic AI detection | 该图像合同的局部机制与证据限制 |
-| Communication coverage | 该图像合同的局部机制与证据限制 |
+| Assertion bases | 断言依据分类 |
+| No automatic AI detection | 不进行自动 AI 检测 |
+| Communication coverage | 传播覆盖 |
 | No aggregate communication-quality score | 不得汇总未经核验的质量分数 |
-| Transfer coverage stays separate | 该图像合同的局部机制与证据限制 |
-| Runtime validation remains separate | 该图像合同的局部机制与证据限制 |
-| Relation to current research-agent work | 该图像合同的局部机制与证据限制 |
-| Current document and maintenance authority | 该图像合同的局部机制与证据限制 |
-| Hard boundaries | 该图像合同的局部机制与证据限制 |
-| The denominator of coverage is not a denominator of truth | 该图像合同的局部机制与证据限制 |
+| Transfer coverage stays separate | 传递覆盖单独度量 |
+| Runtime validation remains separate | 运行时验证单独记录 |
+| Relation to current research-agent work | 与现有科研智能体工作的关系 |
+| Current document and maintenance authority | 现行文档与维护权威 |
+| Hard boundaries | 硬边界 |
+| The denominator of coverage is not a denominator of truth | 覆盖率分母不是科学真值分母 |
 
 **限界 / Limits:** 原有配置、图形行为与未知执行状态保持不变，本节不新增科学审定、出版接纳、WCAG 认证或真实浏览器通过声明 / Original behaviors and unknown states are unchanged, no scientific or publisher certification is implied
 
