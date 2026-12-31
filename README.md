@@ -43,7 +43,7 @@ weekly -> full current communication/document reconciliation
 monthly / phase-close -> canonical baseline + history inventory
 ```
 
-The repository separates renderability, runtime visual/accessibility predicates, declared communication coverage, transfer context, and scientific validity
+The repository separates renderability, runtime visual/accessibility predicates, declared communication coverage, transfer context, and scientific validity. P1 rejects non-finite numeric recipe/profile values before backend dispatch; the transfer rejects non-finite source JSON before copying context. [Interoperability verification](docs/02-examples-and-contracts/INTEROPERABILITY_VERIFICATION.md) explains the finite-number boundary
 
 ## Stable internal identifiers
 
@@ -76,12 +76,12 @@ To view a result, create a JSON receipt with `python3 tool_cli.py list --output 
 
 ```bash
 python3 tool_cli.py list
-python3 tool_cli.py invoke figure_audit --args '{"recipe":"recipes/accessible-line-chart.yaml","profile":"nature"}' --format text
+python3 tool_cli.py invoke figure_audit --args '{"recipe":"recipes/accessible-line-chart.yaml","profile":"presentation"}' --format text
 python3 tool_cli.py list --format html --output output/tool-catalog.html
 python3 -m unittest tests.test_tool_cli -v
 ```
 
-[Tool / CLI / Agent and UI contract](docs/02-examples-and-contracts/TOOL_CLI_AGENT.md). Pre-render project checks do not assert publisher acceptance, actual rendering, WCAG conformance, independent reruns or truth.
+The accessible demo declares 10pt text: presentation audit exits 0 (observed), while Nature target audit exits 1 (font-size error, target max 7pt). See the [Tool / CLI / Agent and UI contract](docs/02-examples-and-contracts/TOOL_CLI_AGENT.md). Pre-render project checks do not assert publisher acceptance, actual rendering, WCAG conformance, independent reruns or truth.
 
 ## Capability map
 

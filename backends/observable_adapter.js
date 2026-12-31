@@ -62,11 +62,30 @@ function fileSha256(filePath) {
   return 'sha256:' + crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
 }
 
+function nonfiniteNumberPath(value, root) {
+  const seen = new Set();
+  const stack = [[value, root]];
+  while (stack.length) {
+    const [current, location] = stack.pop();
+    if (typeof current === 'number' && !Number.isFinite(current)) return location;
+    if (current && typeof current === 'object' && !seen.has(current)) {
+      seen.add(current);
+      for (const [key, item] of Object.entries(current).reverse()) {
+        const token = String(key).replaceAll('~', '~0').replaceAll('/', '~1');
+        stack.push([item, location + '/' + token]);
+      }
+    }
+  }
+  return null;
+}
+
 function validateRecipe(recipe) {
   const errors = [];
   for (const key of ['type', 'data', 'aesthetics', 'output']) {
     if (!(key in recipe)) errors.push(`missing required field: ${key}`);
   }
+  const invalid = nonfiniteNumberPath(recipe, '/recipe');
+  if (invalid !== null) errors.push(`non-finite numeric value at ${invalid}`);
   return errors;
 }
 
@@ -321,6 +340,8 @@ function render(recipePath, profileName = 'presentation', offlineAssetsDir = nul
   const errors = validateRecipe(recipe);
   if (errors.length) throw new Error(errors.join('; '));
   const profile = loadProfile(profileName);
+  const invalid = nonfiniteNumberPath(profile, '/profile');
+  if (invalid !== null) throw new Error(`non-finite numeric value at ${invalid}`);
   const output = recipe.output;
   const outputDir = output.dir || 'output';
   fs.mkdirSync(outputDir, {recursive: true});

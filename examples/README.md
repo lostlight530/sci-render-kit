@@ -11,6 +11,8 @@ See [Document Status](../docs/03-maintenance-and-audit/DOCUMENT_STATUS.md) for c
 python3 sci_render.py examples/line_chart.yaml --profile nature --backend matplotlib
 ```
 
+For the 10pt accessible-line-chart demo, use the presentation target for a positive audit/render; using the Nature target deliberately fails its 7pt maximum. A declared special float such as `.nan`, `.inf` or `-.inf` returns P1 `nonfinite-number` before dispatch; do not replace it with null unless that was the intended data meaning.
+
 A successful unified render may produce
 
 ```text

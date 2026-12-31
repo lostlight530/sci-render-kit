@@ -61,9 +61,11 @@ From this repository root with its existing Python dependencies installed:
 ```bash
 python3 tool_cli.py list --format text
 python3 tool_cli.py describe figure_audit
-python3 tool_cli.py invoke figure_audit --args '{"recipe":"recipes/accessible-line-chart.yaml","profile":"nature"}' --format text
+python3 tool_cli.py invoke figure_audit --args '{"recipe":"recipes/accessible-line-chart.yaml","profile":"presentation"}' --format text
 python3 tool_cli.py invoke communication_transfer --args '{"figure_evidence":"output/accessible-line-chart.evidence.json","destination":"local review","purpose":"handoff"}'
 ```
+
+The accessible demo has explicit 10pt text. Invoking it with `profile=nature` returns domain `check_status=failed` and CLI exit 1 with the existing 7pt maximum; `presentation` returns `observed` and exit 0. An evaluation of `nonfinite-number` is likewise a P1 domain failure, not a rendering operation.
 
 **JSON-first automation** (single JSON object on stdout, no ANSI escape sequences):
 
@@ -76,7 +78,7 @@ cat request.json | python3 tool_cli.py invoke figure_audit --args-file - > resul
 To generate a **standalone offline UI report**:
 
 ```bash
-python3 tool_cli.py invoke figure_audit --args '{"recipe":"recipes/accessible-line-chart.yaml","profile":"nature"}' --format html --output output/tool-inspection.html
+python3 tool_cli.py invoke figure_audit --args '{"recipe":"recipes/accessible-line-chart.yaml","profile":"presentation"}' --format html --output output/tool-inspection.html
 ```
 
 Open the resulting HTML file locally. It is a static report; it does not fetch content, execute JavaScript, host a server or provide live agent control.
@@ -94,7 +96,7 @@ assert len(definitions) == 2
 
 # The caller chooses an allowlisted function and supplies validated arguments.
 name = "figure_audit"
-arguments = { "recipe": "recipes/accessible-line-chart.yaml" }
+arguments = { "recipe": "recipes/accessible-line-chart.yaml", "profile": "presentation" }
 result = execute_tool_call(name, arguments)
 assert result["tool"] == name
 print(json.dumps(result, ensure_ascii=False))
@@ -112,7 +114,7 @@ Stringified JSON arguments are also supported for provider-neutral function-call
   "on_error": "stop",
   "steps": [
     {"tool": "figure_audit",
-     "arguments": {"recipe":"recipes/accessible-line-chart.yaml","profile":"nature"}}
+     "arguments": {"recipe":"recipes/accessible-line-chart.yaml","profile":"presentation"}}
   ]
 }
 ```

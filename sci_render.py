@@ -38,7 +38,7 @@ from core.claim_binding_audit import (
     audit_claim_communication,
 )
 from core.color_encoding import CognitiveColorEncoder
-from core.figure_evidence import build_figure_evidence, write_figure_evidence
+from core.figure_evidence import build_figure_evidence, nonfinite_number_path, write_figure_evidence
 from core.palettes import describe_palette, resolve_categorical
 
 SERIES_CHART_TYPES = {"line-chart", "bar-chart", "scatter-plot", "boxplot", "histogram"}
@@ -148,6 +148,12 @@ def evaluate_pre_render_rules(recipe: dict, profile: dict, rule_catalog: dict) -
     """Evaluate project P1 visual/accessibility rules."""
     rules = _rule_index(rule_catalog)
     findings: List[dict] = []
+    invalid = nonfinite_number_path(recipe, "/recipe") or nonfinite_number_path(profile, "/profile")
+    if invalid is not None:
+        return [finding(
+            rules, "nonfinite-number", f"non-finite numeric value at {invalid}",
+            severity="error", details={"path": invalid},
+        )]
     aesthetics = {**(profile.get("aesthetics") or {}), **(recipe.get("aesthetics") or {})}
     publication = profile.get("publication") or {}
     access = accessibility_config(recipe)

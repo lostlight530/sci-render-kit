@@ -23,6 +23,46 @@ def digest(path: Path) -> str:
 
 
 class RenderIntegration(unittest.TestCase):
+    def test_unified_nonfinite_recipe_values_fail_before_backend(self):
+        from agent_tools import execute_tool_call
+        from backends.matplotlib_base import validate_recipe as validate_backend
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            base_recipe = yaml.safe_load(
+                (ROOT / "recipes/line-chart-interactive.yaml").read_text(encoding="utf-8")
+            )
+            for n, value in enumerate((float("nan"), float("inf"), float("-inf"))):
+                for backend, fmt in (("observable", "html"), ("matplotlib", "png"), ("ggplot2", "png")):
+                    with self.subTest(value=value, backend=backend):
+                        out = root / f"bad-{n}-{backend}"
+                        recipe = {
+                            **base_recipe, "data": {"sample": [1, value, 3]},
+                            "output": {"dir": str(out), "filename": f"figure.{fmt}", "format": fmt},
+                        }
+                        path = root / f"{out.name}.yaml"
+                        path.write_text(yaml.safe_dump(recipe), encoding="utf-8")
+                        proc = subprocess.run(
+                            [sys.executable, "sci_render.py", str(path), "--backend", backend,
+                             "--profile", "presentation"],
+                            cwd=ROOT, capture_output=True, text=True, timeout=60,
+                        )
+                        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+                        self.assertIn("PRE_RENDER_RULE_FAILURE", proc.stdout)
+                        self.assertIn("/recipe/data/sample/1", proc.stdout)
+                        self.assertFalse(out.exists(), "invalid recipe must not create output files")
+                        receipt = execute_tool_call("figure_audit", {"recipe": str(path), "profile": "presentation"})
+                        self.assertEqual(receipt["result"]["check_status"], "failed")
+                        self.assertEqual(receipt["result"]["visual_findings"][0]["check_id"], "nonfinite-number")
+                        self.assertIn("/recipe/data/sample/1", validate_backend(recipe)[0])
+
+    def test_finite_and_explicit_null_are_not_conflated(self):
+        from core.figure_evidence import canonical_sha256, nonfinite_number_path
+        self.assertIsNone(nonfinite_number_path({"series": [1, None, 2.5]}, "/recipe"))
+        self.assertNotEqual(canonical_sha256([1, None]), canonical_sha256([1, 0]))
+        with self.assertRaises(ValueError):
+            canonical_sha256([1, float("nan")])
+
     def test_real_matplotlib_output_and_terminal_sidecar_identity(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

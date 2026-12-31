@@ -27,6 +27,10 @@ rules:
     level: P1
     default_severity: error
     checks:
+      - id: nonfinite-number
+        severity: error
+        name: "有限数值"
+        rule: "配方或 profile 中非有限数值必须在渲染前拒绝，不得转换为 null 或写入 JSON 证据"
       - id: color-count
         severity: warning
         name: "分类颜色数量"

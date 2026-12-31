@@ -16,9 +16,14 @@ import hashlib
 import json
 import os
 import tempfile
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from core.figure_evidence import nonfinite_number_path
 
 PROFILE = "sci-render-kit/communication-transfer"
 SOURCE_PROFILE = "sci-render-kit/figure-evidence"
@@ -33,6 +38,9 @@ def _load_json(path: str | Path) -> tuple[dict, str]:
     data = json.loads(raw.decode("utf-8"))
     if not isinstance(data, dict):
         raise ValueError("figure evidence must be a JSON object")
+    invalid = nonfinite_number_path(data, "/figure_evidence")
+    if invalid is not None:
+        raise ValueError(f"figure evidence has non-finite numeric value at {invalid}")
     source_profile = data.get("profile")
     if source_profile != SOURCE_PROFILE:
         raise ValueError(
@@ -226,7 +234,7 @@ def write_communication_transfer(record: dict, output: str | Path) -> Path:
             delete=False,
         ) as handle:
             staged = Path(handle.name)
-            json.dump(record, handle, ensure_ascii=False, indent=2)
+            json.dump(record, handle, ensure_ascii=False, indent=2, allow_nan=False)
             handle.write("\n")
         os.replace(staged, path)
     finally:

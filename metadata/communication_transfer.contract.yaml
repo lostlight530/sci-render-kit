@@ -18,6 +18,8 @@ input_validation:
   accepted_context_states: ["omitted", "null", "object"]
   non_null_context_value_type: object
   malformed_context_behavior: fail_explicitly
+  nonfinite_numeric_values: reject_before_context_copy
+  output_json_nonfinite_allowed: false
   validation_precedes_coverage_metrics: true
   source_sidecar_mutated: false
   claim_communication_bindings:
