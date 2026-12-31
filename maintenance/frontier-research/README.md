@@ -165,3 +165,5 @@ The dated 2026-10-19 research and source-selection sections above remain histori
 ## December 30 as-of annual research route / 年内迄今研究
 
 [2026 YTD independent successor](longitudinal/LONGITUDINAL_SYNTHESIS_2026_YTD_2026-12-30.md) compares I–K and partial L at the retained Dec27 source cutoff; it preserves the October YTD and leaves 2026 OPEN. No annual close or Stage synthesis is asserted.
+
+[December 31 repository practice bridge / native implementation history](longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-12-30.md#repository-practice-2026-12-31) connects the retrospective A–L record with the June 19 repository inception, native implementation milestones and the separately tested December 31 candidate. The Dec27 external source cutoff and OPEN period remain unchanged.
