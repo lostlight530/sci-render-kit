@@ -11,11 +11,11 @@
 | English original section / 英文原章 | 中文对应定位 / Chinese section meaning |
 | --- | --- |
 | Purpose | 目标 |
-| Design language | 该图像合同的局部机制与证据限制 |
-| Observable interaction | 该图像合同的局部机制与证据限制 |
-| Accessibility and boundaries | 该图像合同的局部机制与证据限制 |
-| Next verification gate | 该图像合同的局部机制与证据限制 |
-| Canonical native adapter compatibility | 该图像合同的局部机制与证据限制 |
+| Design language | 设计语言与视觉规范 |
+| Observable interaction | 可观察的交互行为 |
+| Accessibility and boundaries | 无障碍支持及适用边界 |
+| Next verification gate | 下一验证关口 |
+| Canonical native adapter compatibility | 原生工具适配器兼容性 |
 
 **限界 / Limits:** 原有配置、图形行为与未知执行状态保持不变，本节不新增科学审定、出版接纳、WCAG 认证或真实浏览器通过声明 / Original behaviors and unknown states are unchanged, no scientific or publisher certification is implied
 

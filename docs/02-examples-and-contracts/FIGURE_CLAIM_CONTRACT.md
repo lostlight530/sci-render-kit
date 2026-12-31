@@ -22,18 +22,18 @@
 | English original section / 英文原章 | 中文对应定位 / Chinese section meaning |
 | --- | --- |
 | Purpose | 目标 |
-| Stable project identifiers | 该图像合同的局部机制与证据限制 |
+| Stable project identifiers | 稳定项目标识 |
 | Figure-level claim references | 图像级声明引用 |
 | Visual-to-claim bindings | 视觉与命题绑定 |
-| Assertion basis | 该图像合同的局部机制与证据限制 |
+| Assertion basis | 断言依据 |
 | Runtime claim communication audit | 运行时图像声明审计 |
-| Communication coverage | 该图像合同的局部机制与证据限制 |
-| Process disclosure | 该图像合同的局部机制与证据限制 |
-| Figure evidence | 该图像合同的局部机制与证据限制 |
-| Communication transfer | 该图像合同的局部机制与证据限制 |
-| Cross-repository handoff | 该图像合同的局部机制与证据限制 |
-| Current document and maintenance authority | 该图像合同的局部机制与证据限制 |
-| Research direction boundary | 该图像合同的局部机制与证据限制 |
+| Communication coverage | 传播覆盖 |
+| Process disclosure | 过程披露 |
+| Figure evidence | 图件证据 |
+| Communication transfer | 传播传递 |
+| Cross-repository handoff | 跨仓传递 |
+| Current document and maintenance authority | 现行文档与维护权威 |
+| Research direction boundary | 研究方向边界 |
 
 **限界 / Limits:** 原有配置、图形行为与未知执行状态保持不变，本节不新增科学审定、出版接纳、WCAG 认证或真实浏览器通过声明 / Original behaviors and unknown states are unchanged, no scientific or publisher certification is implied
 
