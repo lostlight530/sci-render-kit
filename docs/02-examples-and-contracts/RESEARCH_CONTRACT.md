@@ -110,6 +110,8 @@ A successful render, audit, transfer, or maintenance scan does not prove scienti
 
 `sci-render-kit/runtime-quality` contains visual/accessibility/artifact/publisher-target predicates with `error / warning / info` severities
 
+P1 `nonfinite-number` rejects NaN and positive/negative infinity in nested recipe/profile values before dispatch. A declared JSON null retains its distinct value; callers choose an explicit representation supported by their selected chart/backend rather than silently converting non-finite measurements.
+
 ```text
 runtime validation != scientific validity
 runtime validation != publisher acceptance

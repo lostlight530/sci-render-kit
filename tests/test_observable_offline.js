@@ -99,7 +99,22 @@ try {
     assert.ok(!result.includes('aria-describedby'));
     assert.ok(!result.includes('id="chart-description"'));
   }
-  console.log(JSON.stringify({tests: ['offline', 'no-remote-import', 'byte-identities', 'conflicting-output-rejected', 'online-default', 'offline-description', 'online-description', 'absent-description', 'blank-description'], passed: 9}));
+  for (const [name, literal] of [['nan', '.nan'], ['pos-inf', '.inf'], ['neg-inf', '-.inf']]) {
+    const fixture = makeRecipe(root, name);
+    fs.writeFileSync(fixture.file, fs.readFileSync(fixture.file, 'utf8').replace('[1, 2]', '[1, ' + literal + ']'));
+    const result = spawnSync(process.execPath, [
+      'backends/observable_adapter.js', 'render', fixture.file, '--profile', 'presentation'
+    ], {cwd: ROOT, encoding: 'utf8'});
+    assert.notEqual(result.status, 0);
+    assert.ok(result.stderr.includes('/recipe/data/series/1'));
+    assert.ok(!fs.existsSync(path.join(fixture.outputDir, name + '.html')));
+    assert.ok(!fs.existsSync(path.join(fixture.outputDir, name + '.manifest.json')));
+  }
+  const explicitNull = makeRecipe(root, 'explicit-null');
+  fs.writeFileSync(explicitNull.file, fs.readFileSync(explicitNull.file, 'utf8').replace('[1, 2]', '[1, null]'));
+  run(explicitNull.file);
+  assert.ok(fs.readFileSync(path.join(explicitNull.outputDir, 'explicit-null.html'), 'utf8').includes('"y":null'));
+  console.log(JSON.stringify({tests: ['offline', 'no-remote-import', 'byte-identities', 'conflicting-output-rejected', 'online-default', 'offline-description', 'online-description', 'absent-description', 'blank-description', 'nan-rejected', 'positive-infinity-rejected', 'negative-infinity-rejected', 'explicit-null-preserved'], passed: 13}));
 } finally {
   fs.rmSync(root, {recursive: true, force: true});
 }

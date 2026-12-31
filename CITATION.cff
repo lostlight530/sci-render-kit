@@ -14,7 +14,7 @@ license: MIT
 abstract: >-
   Declarative scientific-figure compilation with backend-bounded rendering,
   provenance and figure-evidence sidecars, explicit uncertainty semantics,
-  accessibility contracts, and publisher-target boundaries.
+  accessibility contracts, finite-number input and handoff checks, and publisher-target boundaries.
 keywords:
   - research software
   - scientific visualization

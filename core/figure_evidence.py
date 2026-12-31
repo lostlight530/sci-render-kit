@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import tempfile
 from datetime import datetime, timezone
@@ -44,6 +45,28 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def nonfinite_number_path(value: Any, path: str = "") -> Optional[str]:
+    """Return the first non-finite numeric scalar's JSON-pointer-like path."""
+    seen = set()
+    stack = [(value, path)]
+    while stack:
+        current, location = stack.pop()
+        if isinstance(current, float) and not math.isfinite(current):
+            return location or "/"
+        if isinstance(current, (dict, list, tuple)):
+            if id(current) in seen:
+                continue  # YAML aliases can share an object or be recursive.
+            seen.add(id(current))
+            entries = current.items() if isinstance(current, dict) else enumerate(current)
+            for key, item in reversed(list(entries)):
+                token = str(key).replace("~", "~0").replace("/", "~1")
+                child = f"{location}/{token}"
+                if isinstance(key, float) and not math.isfinite(key):
+                    return child
+                stack.append((item, child))
+    return None
+
+
 def canonical_sha256(value: Any) -> str:
     encoded = json.dumps(
         value,
@@ -51,6 +74,7 @@ def canonical_sha256(value: Any) -> str:
         sort_keys=True,
         separators=(",", ":"),
         default=str,
+        allow_nan=False,
     ).encode("utf-8")
     return "sha256:" + hashlib.sha256(encoded).hexdigest()
 

@@ -37,6 +37,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from core.color_encoding import CognitiveColorEncoder
+from core.figure_evidence import nonfinite_number_path
 from core.palettes import resolve_categorical
 
 DEFAULT_PALETTE = [
@@ -73,6 +74,7 @@ def canonical_sha256(value) -> str:
         sort_keys=True,
         separators=(",", ":"),
         default=str,
+        allow_nan=False,
     ).encode("utf-8")
     return "sha256:" + hashlib.sha256(encoded).hexdigest()
 
@@ -149,6 +151,9 @@ def validate_recipe(recipe: dict) -> list[str]:
     for key in ("type", "data", "aesthetics", "output"):
         if key not in recipe:
             errors.append(f"missing required field: {key}")
+    invalid = nonfinite_number_path(recipe, "/recipe")
+    if invalid is not None:
+        errors.append(f"non-finite numeric value at {invalid}")
     return errors
 
 
@@ -451,6 +456,9 @@ def render(
     if errors:
         raise ValueError("; ".join(errors))
     profile = load_profile(profile_name)
+    invalid = nonfinite_number_path(profile, "/profile")
+    if invalid is not None:
+        raise ValueError(f"non-finite numeric value at {invalid}")
     provenance = build_provenance(recipe, profile, recipe_path)
     code = generate_python_code(
         recipe,

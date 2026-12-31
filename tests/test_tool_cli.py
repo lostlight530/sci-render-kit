@@ -299,6 +299,34 @@ class TestRepoIntegration(unittest.TestCase):
             self.assertEqual(json.loads(proc.stdout)["error"]["code"],
                              "EXECUTION_FAILED")
 
+    def test_transfer_rejects_nonfinite_nested_values_without_replacing_output(self):
+        from core.communication_transfer import build_communication_transfer, write_communication_transfer
+
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "figure.evidence.json"
+            output = Path(temp) / "transfer.json"
+            output.write_text("PRESERVE", encoding="utf-8")
+            for literal in ("NaN", "Infinity", "-Infinity", "1e999"):
+                with self.subTest(literal=literal):
+                    raw = ('{"profile":"sci-render-kit/figure-evidence",'
+                           '"uncertainty":{"kind":"heuristic-bound","bounds":{"upper":'
+                           + literal + '}}}')
+                    source.write_text(raw, encoding="utf-8")
+                    result = execute_tool_call("communication_transfer", {"figure_evidence": str(source)})
+                    self.assertEqual(result["status"], "error")
+                    self.assertEqual(result["error"]["code"], "EXECUTION_FAILED")
+                    self.assertIn("/figure_evidence/uncertainty/bounds/upper", result["error"]["message"])
+                    with self.assertRaises(ValueError):
+                        build_communication_transfer(source)
+                    self.assertEqual(source.read_text(encoding="utf-8"), raw)
+                    self.assertEqual(output.read_text(encoding="utf-8"), "PRESERVE")
+            with self.assertRaises(ValueError):
+                write_communication_transfer({"uncertainty": {"upper": float("inf")}}, output)
+            self.assertEqual(output.read_text(encoding="utf-8"), "PRESERVE")
+            source.write_text('{"profile":"sci-render-kit/figure-evidence","uncertainty":{"upper":null}}',
+                              encoding="utf-8")
+            self.assertIsNone(build_communication_transfer(source)["uncertainty"]["upper"])
+
     def test_transfer_rejects_lossy_claim_refs_and_inference_flags(self):
         malformed = [
             ("claim_refs", "claim-1"),

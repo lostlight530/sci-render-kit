@@ -26,6 +26,14 @@
 
 `metadata/recipe.schema.yaml` and `metadata/reproducibility.schema.yaml` declare JSON Schema Draft 2020-12 explicitly. The contract test runs `Draft202012Validator.check_schema` against both; this is meta-schema validation, not semantic correctness or complete recipe/backend conformance
 
+## Finite numeric input and transfer evidence (2026-12-31)
+
+[YAML 1.2.2 Core schema](https://yaml.org/spec/1.2.2/#1032-tag-resolution) admits special floats; [RFC 8259 §6](https://www.rfc-editor.org/rfc/rfc8259#section-6) does not serialize NaN or infinity as JSON numbers. [ECMA-262 2026 SerializeJSONProperty](https://262.ecma-international.org/17.0/#sec-serializejsonproperty) converts non-finite JS Number values to JSON null. That distinction matters for recipe data and uncertainty values
+
+On original main `a5cea28742be9036fafcb5f8475058a7d48b8f3a`, three isolated line-series recipes `[1, .nan, 3]`, `[1, .inf, 3]`, `[1, -.inf, 3]` produced Observable HTML and figure-evidence with exit 0 and converted the second value to null; Matplotlib exited 1 with backend execution failure for all three. Four local transfer inputs containing nested uncertainty values NaN, Infinity, -Infinity and 1e999 returned tool status ok and wrote nonstandard JSON. The repair rejects all before their respective output-producing steps, with explicit location and existing structured audit/error semantics. Direct Observable and Matplotlib adapters also reject the values; unified P1 applies before dispatch to any backend. The positive control preserves explicit null in emitted Observable HTML and transfer context, not arbitrary backend support for missing values
+
+Regression: existing `tests/test_render_integration.py`, `tests/test_observable_offline.js` and `tests/test_tool_cli.py` exercise rejected input, absence/preservation of outputs, nested transfer refusal and finite/null distinctions. The Node checks inspect generated HTML and manifest artifacts, not actual browser marks. No change to upstream numerical precision or accepted missing-data meanings is claimed
+
 ## Real Matplotlib integration check
 
 `tests/test_render_integration.py` invokes the **actual Matplotlib backend** with a temporary recipe/output directory and checks PNG and final render-manifest/figure-evidence hashes, the stable accessibility profile, and explicit no-scientific-validity flags. It is separate from mock tests. Its result is unknown until `make test` has executed on a revision-matched environment

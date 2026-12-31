@@ -82,6 +82,7 @@ runtime_quality:
   levels: [P0, P1, P2, P3]
   severities: [error, warning, info]
   stop_condition: "severity == error"
+  nonfinite_number_policy: reject_before_render_or_transfer
   scientific_validity_claim: false
 
 recipes:

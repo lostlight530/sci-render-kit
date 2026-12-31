@@ -106,7 +106,7 @@ Actual external/runtime versions remain evidence where meaningful, including WCA
 
 `metadata/recipe.schema.yaml` defines chart/data/aesthetics/accessibility/research context/claim binding/uncertainty/process disclosure/output structure
 
-It is a current machine contract under `DOCUMENT_STATUS.md`
+It is a current machine contract under `DOCUMENT_STATUS.md`. P1 rejects non-finite numeric values in recipe/profile before rendering. A YAML float may be representable in YAML but cannot always be preserved as a JSON number; see [interoperability](../02-examples-and-contracts/INTEROPERABILITY_VERIFICATION.md).
 
 ```text
 schema success != scientific correctness

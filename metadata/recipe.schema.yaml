@@ -21,7 +21,7 @@ properties:
     description: "当前统一 CLI 支持的图表类型"
   data:
     type: object
-    description: "图表内嵌数据；结构由具体 chart type/backend 解释"
+    description: "图表内嵌数据；结构由具体 chart type/backend 解释；非有限数值由 P1 runtime 拒绝"
   aesthetics:
     type: object
     description: "视觉编码与渲染参数"
