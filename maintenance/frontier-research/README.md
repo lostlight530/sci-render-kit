@@ -167,3 +167,22 @@ The dated 2026-10-19 research and source-selection sections above remain histori
 [2026 YTD independent successor](longitudinal/LONGITUDINAL_SYNTHESIS_2026_YTD_2026-12-30.md) compares I–K and partial L at the retained Dec27 source cutoff; it preserves the October YTD and leaves 2026 OPEN. No annual close or Stage synthesis is asserted.
 
 [December 31 repository practice bridge / native implementation history](longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-12-30.md#repository-practice-2026-12-31) connects the retrospective A–L record with the June 19 repository inception, native implementation milestones and the separately tested December 31 candidate. The Dec27 external source cutoff and OPEN period remain unchanged.
+
+## 2027 directory handoff / 2027 年目录承接
+
+**Archive boundary / 历史归档边界:** [2026 year-end evidence snapshot](https://github.com/lostlight530/sci-render-kit/releases/tag/v2026.12-31-evidence-snapshot) is the fixed prior-year publication. Retain the A–L stage paths, source IDs, exact cutoff and evidence dispositions in the original records, including the [Stage L brief](stage-l-2026-q4/STAGE_BRIEF.md), [December reconstruction](stage-l-2026-q4/MONTH_2026_12_RECONSTRUCTION.md) and [2026 YTD synthesis](longitudinal/LONGITUDINAL_SYNTHESIS_2026_YTD_2026-12-30.md). A new calendar year does not turn these records into FINAL research or establish a new Stage. The next native Stage owner and scope require the actual [native specification](FIRST_BATCH_SPECIFICATION.md) and eligible evidence, not an invented quarter folder
+
+**Current routing / 新记录路径:** The established directories are already year-independent; retain them and use the actual logical date in new file identities
+
+| Surface / 对象 | Existing canonical location / 现有规范路径 | 2027 rule / 承接规则 |
+| --- | --- | --- |
+| Independent A1/A2 | `maintenance/frontier-research/annotations/` | Use the existing `YYYY-MM-DD_A1_SOURCE_CONTENT_REVIEW.md` and `YYYY-MM-DD_A2_MONTH_RELATIONS.md` forms only after corresponding work; reset the month-to-date evidence window without rewriting prior dates |
+| D7/D10/D14/D30 | `maintenance/frontier-research/annotations/` | Keep distinct original audit identities, actual cutoffs and existing naming; no pre-created audit receipts |
+| Native Stage/Part and longitudinal work | `maintenance/frontier-research/` and `longitudinal/` | Follow the native owner and eligible trigger; preserve A–L history and do not use a calendar handoff as a Stage synthesis |
+| Historical corrections and audits | [historical-audits index](../../historical-audits/INDEX.md) | Preserve its numbered subject categories and add only actual dated corrections to their appropriate owner; no annual copy or move |
+
+The December [A1](annotations/2026-12-31_A1_SOURCE_CONTENT_REVIEW.md), [A2](annotations/2026-12-31_A2_MONTH_RELATIONS.md) and [D30 AS_OF](annotations/2026-12-30_D30_PERIODIC_AS_OF.md) remain separate retained evidence. ISO W53 of 2026 spans the new-year boundary through 2027-01-03; this handoff neither splits that identity nor declares a weekly close
+
+Read the [maintenance cadence](../../docs/03-maintenance-and-audit/MAINTENANCE_CADENCE.md), [independent operating bridge](../../docs/03-maintenance-and-audit/independent-gpt/README.md), [machine configuration](../cadence.yaml), and [date-aware scanner](../../core/maintenance_cadence.py) before actual maintenance. The scanner already determines calendar-month status using the supplied year and month; no year-specific code change or new schedule is necessary. This handoff records no execution or new figure recipe/source identity, rendering and recipient evidence
+
+中文：保留 2026 归档与既有 A–L 阶段、来源身份、时间截点；2027 使用原有日期化目录与研究归属，实际任务发生且满足合同后才形成新文件。保留 2026-W53 跨年窗口；不提前生成 2027 日度、周度、月度或阶段产物，不将目录承接、软件发布或后续修正视为 图形配方与来源身份、渲染及接收证据 的新验证
