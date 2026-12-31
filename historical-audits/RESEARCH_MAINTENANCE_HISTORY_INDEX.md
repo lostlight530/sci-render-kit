@@ -110,6 +110,14 @@ At inspected main [`9c5abeb52dbe`](https://github.com/lostlight530/sci-render-ki
 
 The source review cutoff is `2026-12-30T16:22:48Z`, and the A2 relation cutoff is `2026-12-30T16:26:20Z`; both are December 31 in Asia/Shanghai. These differ from the PR merge timestamps above; the latter attest repository delivery, not new source collection or scientific acceptance / A1与A2各自保留实际截止，合并时间只证明仓库交付，不代替新采集和科研验收
 
+### December native Day / Week / Month evidence routes / 十二月原生与日周月证据入口
+
+| Period / 周期 | Actual evidence / 真实依据 | Recorded result / 记录结论 |
+| --- | --- | --- |
+| Day / 日 | [December 1 document/code reconciliation](../maintenance/2026-12-01-document-code-reconciliation.md) · [December 8 negative-control repair](../maintenance/2026-12-08-negative-control-evidence.md) · [December 31 manual scan and selected tests](../maintenance/frontier-research/annotations/2026-12-31_A1_SOURCE_CONTENT_REVIEW.md) | Dec31 no-change scan: 0 errors, 0 warnings, 2 informational findings; 29/29 selected tests passed / 前两次实质修证；31日复检无需更改 |
+| Week / 周 | The same Dec31 A1 records the weekly structural scan with 28 baseline hashes; [D28 as-of audit](../maintenance/frontier-research/annotations/2026-12-28_D28_PERIODIC_AS_OF.md) | W53 remains open; D28 is separately retained as an independent audit / W53保持开放，D28为独立审计 |
+| Month / 月 | The Dec31 A1 records a monthly scan with as-of date Dec30 (last completed day, 28 baseline hashes); [Stage L December research](../maintenance/frontier-research/stage-l-2026-q4/MONTH_2026_12_RECONSTRUCTION.md) retains 4 selected upstream objects through Dec27; [D30 as-of audit](../maintenance/frontier-research/annotations/2026-12-30_D30_PERIODIC_AS_OF.md) — dated A1/A2 review | Structural maintenance, external-source research and periodic documentary audit are three different owners; December remains open / 月结构维护、上游选源科研和独立周期审计分属三个记录类别，十二月尚未结算 |
+
 [2026 YTD continuation](../maintenance/frontier-research/longitudinal/LONGITUDINAL_SYNTHESIS_2026_YTD_2026-12-30.md) and [2024–2026 YTD continuation](../maintenance/frontier-research/longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2026_YTD_2026-12-30.md) are documentary interpretations with retained Dec27 selected-source cutoff: not a Dec31 external-source survey. December, W53, Stage L and 2026 remain OPEN at this early-day cutoff; no new periodic execution, scientific acceptance or annual closure is recorded here / 年度及跨年材料保留选源截至27日，31日部分日文档不替代新外部观测或自然年结束
 
 Historical link locator: [Frontier Alignment](../docs/03-maintenance-and-audit/history/FRONTIER_ALIGNMENT.md) retains its old relative document-status link; the [active document-status router](../docs/03-maintenance-and-audit/DOCUMENT_STATUS.md) is now in the parent directory. This is navigation only / 历史相对链接保留，现役路由在上一级，原文不改
