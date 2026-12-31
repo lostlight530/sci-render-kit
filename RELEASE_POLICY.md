@@ -94,3 +94,11 @@ The [DataCite software-family record](https://api.datacite.org/dois/10.5281/zeno
 | 2026-12-20 | [`v2026.12-20-d20-as-of-evidence-checkpoint`](https://github.com/lostlight530/sci-render-kit/releases/tag/v2026.12-20-d20-as-of-evidence-checkpoint) | [`ebd1b1585bd173651870231ff8b3307877cfe083`](https://github.com/lostlight530/sci-render-kit/commit/ebd1b1585bd173651870231ff8b3307877cfe083) | [`10.5281/zenodo.25440924`](https://doi.org/10.5281/zenodo.25440924) · [metadata](https://api.datacite.org/dois/10.5281/zenodo.25440924) |
 
 The initial archive's [DataCite record](https://api.datacite.org/dois/10.5281/zenodo.22791376) also returned `IsVersionOf` for the concept DOI. The register reconciles published identifiers and tag references only; archive payload equality, actual scientific rerun and external adoption were not assessed. No publication, metadata change, traffic count or calendar-year closure is implied.
+
+## December 31 archived release — registry follow-up
+
+| DataCite issued | GitHub release tag | Tagged source commit | Exact version DOI / registration metadata |
+| --- | --- | --- | --- |
+| 2026-12-31 | [`v2026.12-31-evidence-snapshot`](https://github.com/lostlight530/sci-render-kit/releases/tag/v2026.12-31-evidence-snapshot) | [`ab61442ea5d290c66a5e7ec01e6a03ac775cab93`](https://github.com/lostlight530/sci-render-kit/commit/ab61442ea5d290c66a5e7ec01e6a03ac775cab93) | [`10.5281/zenodo.25827168`](https://doi.org/10.5281/zenodo.25827168) · [metadata](https://api.datacite.org/dois/10.5281/zenodo.25827168) |
+
+The version record identifies the existing concept family via `IsVersionOf` and the named GitHub tree via `IsSupplementTo`. The tag ref resolves to the commit above. This is registration navigation only; it neither changes the earlier registry observation nor claims archive payload equality or additional research execution.
