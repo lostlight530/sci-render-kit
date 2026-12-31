@@ -17,11 +17,11 @@ For current repository truth, follow the repository's native implementation, evi
 
 The repository has a public Zenodo software publication dated **2026-09-16**.
 
-- DOI: `10.5281/zenodo.22791375`
-- DOI resolver: `https://doi.org/10.5281/zenodo.22791375`
+- Software-family concept DOI: [`10.5281/zenodo.22791375`](https://doi.org/10.5281/zenodo.22791375)
+- Initial archived version DOI: [`10.5281/zenodo.22791376`](https://doi.org/10.5281/zenodo.22791376) for `v2026.09-open-research-baseline`
 - Code repository: `https://github.com/lostlight530/sci-render-kit`
 
-This DOI is an archival publication identifier, not a moving identifier for every later `main` revision. Later repository changes must not be represented as part of the archived publication unless a new archival release explicitly includes them.
+The concept DOI identifies the software family; the version DOI identifies the September 16 archival release. Neither identifies every later `main` revision. Later changes are part of a specific archive only when that archive explicitly includes them.
 
 A future archived release should preserve this record as point-in-time publication history and use its own confirmed release metadata. DOI presence, citation metadata, or archival availability does not by itself establish render validity, scientific validity, accessibility certification, publisher acceptance, or reproduction.
 
@@ -80,3 +80,17 @@ The November 10 archived repository snapshot is `v2026.11-ten-day-evidence-check
 - Software-family concept DOI: [10.5281/zenodo.22791375](https://doi.org/10.5281/zenodo.22791375)
 
 The Zenodo version record identifies the exact GitHub tag as its source reference. This is an immutable 2026-11-10 snapshot; subsequent changes on `main` are not part of this archive. The concept DOI remains the software-family identifier and is intentionally distinct from the version DOI.
+
+## Additional archived versions (registry read 2026-12-31 UTC)
+
+The [DataCite software-family record](https://api.datacite.org/dois/10.5281/zenodo.22791375) returns ten `HasVersion` relations, including the five additional checkpoint identities below. Each listed version record returned HTTP 200, identifies the same family with `IsVersionOf`, and links its named GitHub tree with `IsSupplementTo`. GitHub's tag-ref API independently returned the listed commit identity for each tag. The issue dates are DataCite `Issued` dates, not GitHub merge times.
+
+| DataCite issued | GitHub release tag | Tagged source commit | Exact version DOI / registration metadata |
+| --- | --- | --- | --- |
+| 2026-10-30 | [`v2026.10-30-evidence-snapshot`](https://github.com/lostlight530/sci-render-kit/releases/tag/v2026.10-30-evidence-snapshot) | [`0fcddefc945434ee5a502baa08878c2e7dfe0146`](https://github.com/lostlight530/sci-render-kit/commit/0fcddefc945434ee5a502baa08878c2e7dfe0146) | [`10.5281/zenodo.23811397`](https://doi.org/10.5281/zenodo.23811397) · [metadata](https://api.datacite.org/dois/10.5281/zenodo.23811397) |
+| 2026-11-20 | [`v2026.11-twenty-day-evidence-checkpoint`](https://github.com/lostlight530/sci-render-kit/releases/tag/v2026.11-twenty-day-evidence-checkpoint) | [`c673a0ee4a50f3a9ed2cebc55c447d31e6d8bea2`](https://github.com/lostlight530/sci-render-kit/commit/c673a0ee4a50f3a9ed2cebc55c447d31e6d8bea2) | [`10.5281/zenodo.24387209`](https://doi.org/10.5281/zenodo.24387209) · [metadata](https://api.datacite.org/dois/10.5281/zenodo.24387209) |
+| 2026-11-30 | [`v2026.11-30-evidence-checkpoint`](https://github.com/lostlight530/sci-render-kit/releases/tag/v2026.11-30-evidence-checkpoint) | [`9d6053a67d98eed4e50ec5c50c571a1a8bc8a974`](https://github.com/lostlight530/sci-render-kit/commit/9d6053a67d98eed4e50ec5c50c571a1a8bc8a974) | [`10.5281/zenodo.24683502`](https://doi.org/10.5281/zenodo.24683502) · [metadata](https://api.datacite.org/dois/10.5281/zenodo.24683502) |
+| 2026-12-10 | [`v2026.12-10-d10-as-of-evidence-checkpoint`](https://github.com/lostlight530/sci-render-kit/releases/tag/v2026.12-10-d10-as-of-evidence-checkpoint) | [`0b5899348534f00f671615325df1678650dbffc2`](https://github.com/lostlight530/sci-render-kit/commit/0b5899348534f00f671615325df1678650dbffc2) | [`10.5281/zenodo.25039104`](https://doi.org/10.5281/zenodo.25039104) · [metadata](https://api.datacite.org/dois/10.5281/zenodo.25039104) |
+| 2026-12-20 | [`v2026.12-20-d20-as-of-evidence-checkpoint`](https://github.com/lostlight530/sci-render-kit/releases/tag/v2026.12-20-d20-as-of-evidence-checkpoint) | [`ebd1b1585bd173651870231ff8b3307877cfe083`](https://github.com/lostlight530/sci-render-kit/commit/ebd1b1585bd173651870231ff8b3307877cfe083) | [`10.5281/zenodo.25440924`](https://doi.org/10.5281/zenodo.25440924) · [metadata](https://api.datacite.org/dois/10.5281/zenodo.25440924) |
+
+The initial archive's [DataCite record](https://api.datacite.org/dois/10.5281/zenodo.22791376) also returned `IsVersionOf` for the concept DOI. The register reconciles published identifiers and tag references only; archive payload equality, actual scientific rerun and external adoption were not assessed. No publication, metadata change, traffic count or calendar-year closure is implied.
