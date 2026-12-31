@@ -157,7 +157,7 @@ REFERENCE / EXAMPLE
   non-normative operational guidance
 ```
 
-[DOCUMENT_STATUS.md](DOCUMENT_STATUS.md) is the current authority index
+[DOCUMENT_STATUS.md](../DOCUMENT_STATUS.md) is the current authority index
 Historical `FOUR_DAY_CONSOLIDATION.md`, `FIVE_DAY_CONSOLIDATION.md`, and `SIX_DAY_CONSOLIDATION.md` are intentionally preserved rather than rewritten into present truth
 
 ## Global signals used for calibration
