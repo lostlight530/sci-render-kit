@@ -172,5 +172,61 @@ class TestMaintenanceScanScope(unittest.TestCase):
             )
 
 
+class TestOptionalSmokeTriggerScope(unittest.TestCase):
+    """Check representative paths against this workflow's literal / recursive filters.
+
+    This is a routing regression, not a GitHub Actions matcher implementation,
+    a file inventory limit, or a claim that a future extension is scientifically valid.
+    """
+
+    def _matches(self, path: str) -> bool:
+        from fnmatch import fnmatchcase
+        import yaml
+
+        workflow_path = Path(__file__).resolve().parents[1] / ".github/workflows/tool-cli-agent-smoke.yml"
+        workflow = yaml.load(workflow_path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+        matched = False
+        for pattern in workflow["on"]["pull_request"]["paths"]:
+            # Ordered include/exclude handling for the simple filters used here.
+            exclude = pattern.startswith("!")
+            if fnmatchcase(path, pattern[1:] if exclude else pattern):
+                matched = not exclude
+        return matched
+
+    def test_existing_execution_paths_and_legitimate_extensions_trigger_smoke(self):
+        for path in (
+            "core/claim_binding_audit.py",
+            "backends/matplotlib_adapter.py",
+            "profiles/presentation.yaml",
+            "recipes/line-chart.yaml",
+            "metadata/communication_transfer.contract.yaml",
+            "quality/rules.yaml",
+            "examples/tool_request.json",
+            "ui/tri_repo_console.html",
+            "tests/test_accessibility.py",
+            "backends/extensions/next_adapter.py",
+            "recipes/extensions/next.json",
+            "tests/fixtures/next.fixture",
+            "CITATION.cff",
+            "MANIFEST.yaml",
+            "maintenance/cadence.yaml",
+            "agent_tools.py",
+            ".github/workflows/tool-cli-agent-smoke.yml",
+        ):
+            with self.subTest(path=path):
+                self.assertTrue(self._matches(path))
+
+    def test_research_history_alone_does_not_trigger_smoke(self):
+        for path in (
+            "maintenance/frontier-research/annotations/2027-01-02_A1_SOURCE_CONTENT_REVIEW.md",
+            "maintenance/frontier-research/annotations/2027-01-02_A2_MONTH_RELATIONS.md",
+            "maintenance/2027-01-02-operational-note.md",
+            "historical-audits/INDEX.md",
+            "docs/03-maintenance-and-audit/history/README.md",
+        ):
+            with self.subTest(path=path):
+                self.assertFalse(self._matches(path))
+
+
 if __name__ == "__main__":
     unittest.main()
