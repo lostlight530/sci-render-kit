@@ -44,6 +44,8 @@ The maintenance scanner remains implementation source even when it supports clas
 
 Implementation and revision-matched execution own actual renderer behavior. README and Architecture explain that behavior; they do not upgrade it.
 
+- [Homepage illustration](recipe-and-evidence-map.svg) — the exact accessible-line-chart recipe data and the documented figure evidence layers; no backend run is claimed; the owning source and text below remain the technical references
+
 ## Scientific-communication boundaries
 
 Keep these distinctions explicit:

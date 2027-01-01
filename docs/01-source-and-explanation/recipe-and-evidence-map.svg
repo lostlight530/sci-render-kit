@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560" role="img" aria-labelledby="title description">
+<title id="title">Accessible line-chart recipe and figure evidence path</title><desc id="description">Static preview of documented recipe data: control values 1.0, 1.8, 2.4, 3.0; treatment 1.0, 2.2, 3.5, 4.9. Control circles solid line, treatment triangles dashed line. Adjacent diagram displays separately scoped rendering and evidence stages, not a renderer receipt.</desc>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#637e76"/></marker></defs>
+<rect x="1" y="1" width="1038" height="558" rx="22" fill="#f8f6ef" stroke="#c9d1c6"/>
+<text x="34" y="41" fill="#1d6860" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="start">SCI RENDER KIT  /  FIGURE COMPILATION &amp; COMMUNICATION</text>
+<text x="34" y="75" fill="#142e32" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="start">One recipe, distinct evidence layers</text>
+<text x="34" y="101" fill="#46615d" font-family="sans-serif" font-size="15" font-weight="400" text-anchor="start">Recipe values projected directly · illustrative SVG, not canonical backend output</text>
+<rect x="34" y="125" width="505" height="385" rx="10" fill="#ffffff" stroke="#d4d9d2" stroke-width="1.5"/>
+<text x="55" y="153" fill="#142e32" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="start">Accessible line-chart recipe</text>
+<path d="M116 423.0 L498 423.0" fill="none" stroke="#d9dfda" stroke-width="1"/>
+<text x="103" y="428.0" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="end">0</text>
+<path d="M116 377.2 L498 377.2" fill="none" stroke="#d9dfda" stroke-width="1"/>
+<text x="103" y="382.2" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="end">1</text>
+<path d="M116 331.4 L498 331.4" fill="none" stroke="#d9dfda" stroke-width="1"/>
+<text x="103" y="336.4" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="end">2</text>
+<path d="M116 285.6 L498 285.6" fill="none" stroke="#d9dfda" stroke-width="1"/>
+<text x="103" y="290.6" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="end">3</text>
+<path d="M116 239.8 L498 239.8" fill="none" stroke="#d9dfda" stroke-width="1"/>
+<text x="103" y="244.8" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="end">4</text>
+<path d="M116 194.0 L498 194.0" fill="none" stroke="#d9dfda" stroke-width="1"/>
+<text x="103" y="199.0" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="end">5</text>
+<text x="116.0" y="446" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="middle">1</text>
+<text x="243.33333333333331" y="446" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="middle">2</text>
+<text x="370.66666666666663" y="446" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="middle">3</text>
+<text x="498.0" y="446" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="middle">4</text>
+<path d="M116 423 L498 423" fill="none" stroke="#142e32" stroke-width="1"/>
+<path d="M116 423 L116 194" fill="none" stroke="#142e32" stroke-width="1"/>
+<text x="55" y="184" fill="#46615d" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">Response</text>
+<text x="307.0" y="467" fill="#46615d" font-family="sans-serif" font-size="14" font-weight="600" text-anchor="middle">Observation</text>
+<polyline points="116.000,377.200 243.333,340.560 370.667,313.080 498.000,285.600" stroke="#000000" stroke-width="3" fill="none"/>
+<circle cx="116.000" cy="377.200" r="5" fill="#000000" stroke="#fff" stroke-width="1"/>
+<circle cx="243.333" cy="340.560" r="5" fill="#000000" stroke="#fff" stroke-width="1"/>
+<circle cx="370.667" cy="313.080" r="5" fill="#000000" stroke="#fff" stroke-width="1"/>
+<circle cx="498.000" cy="285.600" r="5" fill="#000000" stroke="#fff" stroke-width="1"/>
+<polyline points="116.000,377.200 243.333,322.240 370.667,262.700 498.000,198.580" stroke="#0072B2" stroke-width="3" fill="none" stroke-dasharray="8 5"/>
+<path d="M116.000 371.200l6 11h-12Z" fill="#0072B2" stroke="#fff" stroke-width="1"/>
+<path d="M243.333 316.240l6 11h-12Z" fill="#0072B2" stroke="#fff" stroke-width="1"/>
+<path d="M370.667 256.700l6 11h-12Z" fill="#0072B2" stroke="#fff" stroke-width="1"/>
+<path d="M498.000 192.580l6 11h-12Z" fill="#0072B2" stroke="#fff" stroke-width="1"/>
+<path d="M60 486 L89 486" fill="none" stroke="#000000" stroke-width="3"/>
+<circle cx="75" cy="486" r="5" fill="#000000"/>
+<text x="95" y="490" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">control</text>
+<path d="M219 486 L248 486" fill="none" stroke="#0072B2" stroke-width="3" stroke-dasharray="7 4"/>
+<path d="M233 480l6 11h-12Z" fill="#0072B2"/>
+<text x="254" y="490" fill="#142e32" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="start">treatment</text>
+<text x="572" y="149" fill="#1d6860" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="start">01</text>
+<text x="608" y="149" fill="#142e32" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="start">Recipe &amp; validation</text>
+<rect x="572" y="164" width="434" height="60" rx="10" fill="#e6f1eb" stroke="#1d6860" stroke-width="1.5"/>
+<text x="588" y="191" fill="#142e32" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="start">P0 schema · P1 audit</text>
+<text x="588" y="213" fill="#46615d" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="start">Recipe, runtime and claim communication</text>
+<path d="M789 224 L789 239" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="572" y="241" width="434" height="60" rx="10" fill="#12332f" stroke="#1d6860" stroke-width="1.5"/>
+<text x="588" y="268" fill="#ffffff" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="start">Backend resolution → render</text>
+<text x="588" y="290" fill="#cfe1d4" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="start">Supported backend · explicit availability</text>
+<path d="M789 301 L789 316" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="572" y="318" width="434" height="60" rx="10" fill="#e6f1eb" stroke="#1d6860" stroke-width="1.5"/>
+<text x="588" y="345" fill="#142e32" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="start">P2 integrity · P3 target</text>
+<text x="588" y="367" fill="#46615d" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="start">Artifact integrity and publisher-target checks</text>
+<path d="M789 378 L789 393" fill="none" stroke="#637e76" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="572" y="395" width="434" height="60" rx="10" fill="#e6f1eb" stroke="#1d6860" stroke-width="1.5"/>
+<text x="588" y="422" fill="#142e32" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="start">Manifest → figure evidence</text>
+<text x="588" y="444" fill="#46615d" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="start">Provenance / accessibility sidecars · portable identity</text>
+<path d="M789 455 L789 466" fill="none" stroke="#637e76" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<rect x="572" y="468" width="434" height="60" rx="10" fill="#fbf0d9" stroke="#9b681d" stroke-width="1.5"/>
+<text x="588" y="495" fill="#142e32" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="start">Communication transfer</text>
+<text x="588" y="517" fill="#46615d" font-family="sans-serif" font-size="13" font-weight="500" text-anchor="start">Optional · declared context and non-inheritance</text>
+<text x="34" y="536" fill="#46615d" font-family="sans-serif" font-size="12" font-weight="400" text-anchor="start">Source values: recipes/accessible-line-chart.yaml  ·  The chart uses line styles and markers as redundant visual cues</text>
+</svg>
