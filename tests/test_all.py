@@ -291,6 +291,55 @@ class TestExperimentalHonesty(unittest.TestCase):
         self.assertGreaterEqual(cont, 0.0)
         self.assertLessEqual(cont, 1.0)
 
+class TestHomepageRecipeIllustration(unittest.TestCase):
+    def test_static_recipe_chart_matches_source_values(self):
+        import xml.etree.ElementTree as ET
+
+        source_path = "recipes/accessible-line-chart.yaml"
+        recipe = yaml.safe_load((ROOT / source_path).read_text(encoding="utf-8"))
+        relative = "docs/01-source-and-explanation/recipe-and-evidence-map.svg"
+        image = ROOT / relative
+        svg = ET.parse(image).getroot()
+        ns = {"s": "http://www.w3.org/2000/svg"}
+        self.assertEqual(svg.get("role"), "img")
+        self.assertTrue(svg.findtext("s:title", namespaces=ns))
+        self.assertTrue(svg.findtext("s:desc", namespaces=ns))
+        texts = [text.text for text in svg.findall("s:text", ns)]
+        polylines = svg.findall("s:polyline", ns)
+        self.assertEqual(len(polylines), len(recipe["data"]))
+        # The current documentation plate has a linear 116–498 x-axis and a
+        # 194–423 y-axis for values 0–5. Check rendered coordinate data, not
+        # only labels or a copied metadata table; allow SVG rounding only.
+        for index, ((name, values), line) in enumerate(zip(recipe["data"].items(), polylines)):
+            with self.subTest(series=name):
+                self.assertIn(name, texts)
+                self.assertEqual(line.get("stroke"), recipe["aesthetics"]["palette"][index])
+                self.assertEqual(bool(line.get("stroke-dasharray")), index != 0)
+                coords = [tuple(map(float, item.split(","))) for item in line.get("points").split()]
+                self.assertEqual(len(coords), len(values))
+                for i, ((x, y), value) in enumerate(zip(coords, values)):
+                    self.assertAlmostEqual(x, 116 + 382 * i / (len(values) - 1), delta=0.001)
+                    self.assertAlmostEqual(5 * (423 - y) / 229, value, delta=0.00003)
+                    if index == 0:
+                        self.assertTrue(any(
+                            abs(float(circle.get("cx")) - x) <= 0.001
+                            and abs(float(circle.get("cy")) - y) <= 0.001
+                            and circle.get("fill") == line.get("stroke")
+                            for circle in svg.findall("s:circle", ns)
+                        ))
+                    else:
+                        self.assertTrue(any(
+                            path.get("d") == f"M{x:.3f} {y - 6:.3f}l6 11h-12Z"
+                            and path.get("fill") == line.get("stroke")
+                            for path in svg.findall("s:path", ns)
+                        ))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        for path in (relative, source_path, "ui/tri_repo_console.html"):
+            self.assertIn(f"]({path})", readme)
+            self.assertTrue((ROOT / path).is_file())
+        self.assertIn(f"]({image.name})", (image.parent / "README.md").read_text(encoding="utf-8"))
+
+
 
 if __name__ == "__main__":
     unittest.main()
