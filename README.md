@@ -15,6 +15,12 @@
 
 `sci-render-kit` does not decide whether a scientific conclusion is correct. It compiles a declarative recipe into a supported visual artifact while keeping communication semantics inspectable and portable
 
+![Recipe-data preview and evidence map: control 1.0, 1.8, 2.4, 3.0; treatment 1.0, 2.2, 3.5, 4.9; P0 schema, P1 audit, backend render, P2/P3 checks, manifest, figure evidence, optional transfer](docs/01-source-and-explanation/recipe-and-evidence-map.svg)
+
+The static SVG projects the four observations from [accessible-line-chart.yaml](recipes/accessible-line-chart.yaml) using solid-circle and dashed-triangle cues. It is a documentation drawing, not a canonical renderer artifact or an accessibility-conformance result. [Renderer](sci_render.py) · [Figure evidence](core/figure_evidence.py) · [Communication transfer](core/communication_transfer.py) · [Offline evidence console](ui/tri_repo_console.html) (local JSON receipt viewer)
+
+本图依据可访问性示例 recipe 的原始数值绘制，control = 1.0, 1.8, 2.4, 3.0；treatment = 1.0, 2.2, 3.5, 4.9；以线型与标记形成冗余视觉线索，并列展示 P0—P3、证据与可选传播交接路径；这不是后端真实渲染回执，也不声称通过 WCAG 或出版验收
+
 ```text
 recipe
   ↓ P0 schema
