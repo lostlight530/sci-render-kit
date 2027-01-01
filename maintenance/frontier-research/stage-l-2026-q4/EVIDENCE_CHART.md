@@ -36,3 +36,12 @@ The paths are complementary failure loci, not equivalent experiments: browser av
 | O-D27-02 | Versioned wrapper-to-renderer dependency | Fixed package configuration binds 4.4.0; does not establish actual loaded bundle or independent evidence. | Source inspection only; no executed acceptance |
 
 Cross-check [specific conditions and longitudinal interpretation](MONTH_2026_12_RECONSTRUCTION.md), [fixed source identities](SOURCE_OBJECT_REGISTER.md#december-27-successor-source-register). No aggregate research-quality score, quantitative performance claim or independent reproduction. Earlier rows are retained as originally scoped.
+
+## 2027-01-01 end-window comparison
+
+| Object | Inspected predicate | Counterexample or uncertainty | Evidence boundary |
+| --- | --- | --- | --- |
+| O-D31-01 / S-D31-01a | Shared datum encodings allow scale, legend and conditions | Two field definitions on a single shared color channel are expected to be rejected | Publisher test code and source diff, no observed test execution |
+| O-D31-01 / S-D31-01b | Non-unit layered projection preserves default projection type | Single, multiple and nested layer specs may otherwise produce different defaults | Explicit compiler patch and tests, no local renderer/output receipt |
+
+This compares a validation predicate with a compiler default, not two independent releases or a new measured rendering result.

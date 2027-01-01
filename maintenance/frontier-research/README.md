@@ -89,9 +89,9 @@ See [FIRST_BATCH_SPECIFICATION.md](FIRST_BATCH_SPECIFICATION.md) for the complet
 <a id="stage-research-history"></a>
 ## A–L research history / A–L 阶段研究脉络
 
-Read this as a guide to the recorded research, not a list of repository releases or independent reproductions. A–K link to their archived syntheses; L links to the open brief. The 35 historical monthly reconstructions through November and the open December month-to-date record, source registers, reviews, and cross-year syntheses remain separately dated in the [longitudinal index](LONGITUDINAL_INDEX.md)
+Read this as a guide to the recorded research, not a list of repository releases or independent reproductions. A–K link to their archived syntheses; L now links to the post-calendar partial synthesis, with its original brief retained. The 35 historical monthly reconstructions through November and the open December month-to-date record, source registers, reviews, and cross-year syntheses remain separately dated in the [longitudinal index](LONGITUDINAL_INDEX.md)
 
-这是研究脉络导读，不是本仓发布日志，也不代表独立复现实验。A–K 指向已归档的综合，L 指向开放阶段简报；截至 11 月的 35 份月度重建、选源、评审和跨年综合在[纵向索引](LONGITUDINAL_INDEX.md)保留各自日期
+这是研究脉络导读，不是本仓发布日志，也不代表独立复现实验。A–K 指向已归档的综合，L 指向跨年后有边界的综合，原简报保留；截至 11 月的 35 份月度重建、选源、评审和跨年综合在[纵向索引](LONGITUDINAL_INDEX.md)保留各自日期
 
 | Stage / 阶段 | What it records / 记录重点 | Status / 状态 |
 | --- | --- | --- |
@@ -106,7 +106,7 @@ Read this as a guide to the recorded research, not a list of repository releases
 | [I · 2026-Q1](stage-i-2026-q1/STAGE_SYNTHESIS.md) | Vega-Lite tooltips and legends, Plotly interaction and export / Vega-Lite 提示框与图例、Plotly 交互与导出 | Archived synthesis / 已归档综合 |
 | [J · 2026-Q2](stage-j-2026-q2/STAGE_SYNTHESIS.md) | Axis bounds, multilingual text layout and selection identity / 轴边界、多语排版与选择状态身份 | Archived synthesis / 已归档综合 |
 | [K · 2026-Q3](stage-k-2026-q3/STAGE_SYNTHESIS.md) | Patch-level layout fixes, exporter migration and PDF clipping / 补丁级布局修正、导出器迁移与 PDF 裁切 | Archived synthesis / 已归档综合 |
-| [L · 2026-Q4](stage-l-2026-q4/STAGE_BRIEF.md) | Plotly.js, Vega-Lite, Altair and G2: figure meaning across handoff / Plotly.js、Vega-Lite、Altair 与 G2：交付前后图形语义 | OPEN / 未到期 |
+| [L · 2026-Q4](stage-l-2026-q4/STAGE_SYNTHESIS.md) | Plotly.js, Vega-Lite, Altair and G2: figure meaning across handoff / Plotly.js、Vega-Lite、Altair 与 G2：交付前后图形语义 | Calendar closed; bounded documentary partial / 日历关闭，研究仍有边界 |
 
 ## Dated annual and cross-year synthesis route (2026-10-19)
 
@@ -115,7 +115,7 @@ The hierarchy is category-aware Research Parts within a three-month Stage, fed b
 - [2025 annual synthesis](longitudinal/LONGITUDINAL_SYNTHESIS_2025.md) — native E–H quarterly owners and twelve month reconstructions, `SOURCE_BOUNDED`.
 - [2024 through 2025-Q4 synthesis](longitudinal/LONGITUDINAL_SYNTHESIS_2024_TO_2025_Q4.md) — additive Stage-H longitudinal coverage; earlier A→G synthesis retained.
 - Preserve Stage H December's bounded `NO_SELECTED_OBJECT`; do not infer absent scientific activity globally.
-- The distinct A2-owned `LONGITUDINAL_INDEX.md` is not rewritten by these secondary interpretations. 2026 Stage I remains `NOT_EVIDENCED` until native research artifacts support it.
+- The distinct A2-owned `LONGITUDINAL_INDEX.md` is not rewritten by these secondary interpretations. At that earlier observation 2026 Stage I remained `NOT_EVIDENCED`; the later native continuation below establishes documentary presence.
 
 ## Native 2026 research continuation (dated 2026-10-19)
 
@@ -188,3 +188,22 @@ The January 1 [A1 month-start source carryover](annotations/2027-01-01_A1_MONTH_
 Read the [maintenance cadence](../../docs/03-maintenance-and-audit/MAINTENANCE_CADENCE.md), [independent operating bridge](../../docs/03-maintenance-and-audit/independent-gpt/README.md), [machine configuration](../cadence.yaml), and [date-aware scanner](../../core/maintenance_cadence.py) before actual maintenance. The scanner already determines calendar-month status using the supplied year and month; no year-specific code change or new schedule is necessary. This handoff records no execution or new figure recipe/source identity, rendering and recipient evidence
 
 中文：保留 2026 归档与既有 A–L 阶段、来源身份、时间截点；2027 使用原有日期化目录与研究归属，实际任务发生且满足合同后才形成新文件。保留 2026-W53 跨年窗口；不提前生成 2027 日度、周度、月度或阶段产物，不将目录承接、软件发布或后续修正视为 图形配方与来源身份、渲染及接收证据 的新验证
+
+## 2027-01-01 current closing routes
+
+[Stage L partial documentary synthesis](stage-l-2026-q4/STAGE_SYNTHESIS.md) · [post-window register](stage-l-2026-q4/SOURCE_OBJECT_REGISTER.md#2027-01-01-end-window-source-reconciliation) · [annual documentary assessment](longitudinal/LONGITUDINAL_SYNTHESIS_2026_2027-01-01.md). The former OPEN remarks above refer to their historical cutoffs. Calendar 2026 has closed; evidence remains bounded.
+
+### Evidence expansions and corrections
+
+The expansion files are source candidates, parallel-proposal reconciliation and dated reviewer ledger supplements, triggered by actual additional evidence, not a periodic task or automatic native admission. Preserve their original producer, event date and source coverage.
+
+- [2026-10-19_ALTAIR_620_INTERACTION_SOURCE_CANDIDATE.md](annotations/expansion/2026-10-19_ALTAIR_620_INTERACTION_SOURCE_CANDIDATE.md)
+- [2026-10-19_SECOND_PASS_RELEASE_EVIDENCE_CANDIDATES.md](annotations/expansion/2026-10-19_SECOND_PASS_RELEASE_EVIDENCE_CANDIDATES.md)
+- [2026-10-19_STAGE_I_K_PLOTLY_WRAPPER_SOURCE_DELTA.md](annotations/expansion/2026-10-19_STAGE_I_K_PLOTLY_WRAPPER_SOURCE_DELTA.md)
+- [stage-c-2024-q3_LEDGER.md](annotations/expansion/stage-c-2024-q3_LEDGER.md)
+- [stage-e-2025-q1_LEDGER.md](annotations/expansion/stage-e-2025-q1_LEDGER.md)
+
+Corrections record an actual factual, method or object-identity reconciliation; they are not routine daily research or historical overwrite.
+
+- [2026-10-28_A1_A2_GIT_TREE_OBJECT_ID_ERRATUM.md](corrections/2026-10-28_A1_A2_GIT_TREE_OBJECT_ID_ERRATUM.md)
+- [RECONCILIATION_2026-10-19_STAGE_I_TO_L.md](corrections/RECONCILIATION_2026-10-19_STAGE_I_TO_L.md)
