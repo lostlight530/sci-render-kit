@@ -140,3 +140,7 @@ Architecture and implementation explanation live under [`../01-source-and-explan
 
 - [TOOL_CLI_AGENT.md](TOOL_CLI_AGENT.md) — current allowlisted Tool/CLI/Agent plan semantics, approval, and execution evidence boundaries
 - [TOOL_UI_STYLE.md](TOOL_UI_STYLE.md) — offline multi-repository receipt viewer, responsive UI tokens and validation limits
+
+## Generated artifacts and retained examples
+
+Keep checked-in examples/configuration distinct from transient output. Generated local files are ignored or cleaned by the existing repository tooling; preserve a deliberately curated evidence artifact separately before cleanup and review its identity and provenance. An ignored local result is not a retained Git or independent execution receipt.

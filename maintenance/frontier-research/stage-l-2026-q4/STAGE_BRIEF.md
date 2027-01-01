@@ -98,3 +98,7 @@ The historical original protocol and Dec10 supplement remain unchanged. Extend t
 ## December 30 bounded additional Part — no Stage synthesis
 
 [L3 recipient evidence boundaries](L3_RECIPIENT_EVIDENCE_BOUNDARIES_AS_OF_2026-12-30.md) compares failure loci across the already-retained October/November/December evidence and re-reads eight exact known publisher release records plus the November W3C charter. It uses the existing Dec27 actual source cutoff, not a new release-event census. November objects remain contextual; no new release is admitted to the Stage register. This distinct comparative Part follows the first-batch Part template; its proposed documentary analysis remains IN_PROGRESS and does not supersede L1/L2 or earlier reviews. Stage and December remain OPEN; canonical synthesis and final handoff are withheld.
+
+## 2027-01-01 post-window protocol
+
+The calendar window ended at 2026-12-31T16:00:00Z. The [source-register reconciliation](SOURCE_OBJECT_REGISTER.md#2027-01-01-end-window-source-reconciliation) specifies the actual successor retrieval, retaining the original protocol and selection cutoffs. The existing Parts contain bounded analytical conclusions and explicitly separate unresolved runtime/recipient questions; they are sufficient for a partial documentary synthesis, not complete empirical research. See [Stage synthesis](STAGE_SYNTHESIS.md) and [post-window review](RESEARCH_REVIEW.md#2027-01-01-post-window-documentary-review).

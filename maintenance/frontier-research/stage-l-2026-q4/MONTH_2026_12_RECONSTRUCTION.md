@@ -74,3 +74,7 @@ The retained [2024 synthesis](../longitudinal/LONGITUDINAL_SYNTHESIS_2024.md) ex
 - **实验设计**：固定源数据和图形配方，一次只改变日期误差类型、文字模板、布局环境或实际渲染器；分别记录输入身份、实际版本、静态输出、可见或者交互文字及等效表示通过条件应针对具体比较关系而非统一视觉分数；已保留的上游测试源和配置支持提出这些条件，不证明本仓已经执行，也不证明全部图种满足无障碍与出版要求
 
 跨期研究结论以此收紧：科研可视化不只是输出图形，它需要能够明确表达不确定性、数据关系、展示状态与接收者能获取的信息新增两项来源是已发布版本的真实证据，源内的三个机制不是三个独立实测结果当前不主张使用量、科学有效性、浏览器一致性、正式无障碍认证或出版验收，也不将既有历史综述或本仓PR改动重新算作本月外部来源十二月和第四季度的最终结算应等实际窗口结束
+
+## 2027-01-01 calendar-window reconciliation
+
+December 2026 has ended in Asia/Shanghai. The [source-register successor](SOURCE_OBJECT_REGISTER.md#2027-01-01-end-window-source-reconciliation) records the actual post-close known-stream check; 5 December release objects are retained in the bounded selection. The previous month-to-date record remains unchanged at its recorded cutoff. See [Stage synthesis](STAGE_SYNTHESIS.md) for cross-Part interpretation and [review](RESEARCH_REVIEW.md#2027-01-01-post-window-documentary-review) for limits. This is not a final native monthly execution receipt.

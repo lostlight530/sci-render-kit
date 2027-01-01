@@ -7232,3 +7232,7 @@ This is a **later dated registry observation**; all earlier A2 `STAGE_I_NOT_EVID
 - Previous index object Git SHA `f55c7916f4afad51c99520436296dd8a61f264e2` is historical source-time evidence, not deleted or silently overridden as a scientific result
 - No native Plotly/Vega execution, browser export, accessibility checker, sidecar comparison or external conformance is claimed
 - Current November OPEN state and Stage L Q4 IN_PROGRESS remain unchanged by a maintenance navigation update
+
+## 2027-01-01 post-calendar documentary state
+
+[Stage L synthesis](stage-l-2026-q4/STAGE_SYNTHESIS.md) · [review](stage-l-2026-q4/RESEARCH_REVIEW.md#2027-01-01-post-window-documentary-review) · [2026 assessment](longitudinal/LONGITUDINAL_SYNTHESIS_2026_2027-01-01.md). Calendar closed; documentary partial. Original A1/A2 cutoffs and earlier index assertions remain recoverable. No new Stage M or execution credit.
