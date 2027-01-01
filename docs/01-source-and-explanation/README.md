@@ -66,3 +66,7 @@ Machine/configuration surfaces such as `metadata/`, `profiles/`, `quality/`, and
 The documents under [`../02-examples-and-contracts/`](../02-examples-and-contracts/) define figure-claim, communication-transfer, assertion-basis, and research-contract semantics.
 
 Current document taxonomy is routed from [`../README.md`](../README.md). Class 03 maintenance/audit material is operational/historical context and does not own figure validity.
+
+## Directory-local implementation entry points
+
+[core](../../core/README.md) · [backends](../../backends/README.md) · [metadata](../../metadata/README.md) · [quality](../../quality/README.md) · [recipes](../../recipes/README.md) · [ui](../../ui/README.md) · [tests](../../tests/README.md) · [environment script](../../scripts/README.md). These local landing documents explain role and change triggers, not new runtime capability.
