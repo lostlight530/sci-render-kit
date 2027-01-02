@@ -1,6 +1,6 @@
 # Security Policy
 
-Please report security-sensitive issues privately to the maintainer rather than opening a public issue.
+Please report security-sensitive issues privately to the maintainer through [GitHub Private Vulnerability Reporting](https://github.com/lostlight530/sci-render-kit/security/advisories/new) rather than opening a public issue.
 
 ### 双语安全与图形输出边界 / Bilingual security and figure-output boundary
 
